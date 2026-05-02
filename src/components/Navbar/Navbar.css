@@ -1,0 +1,645 @@
+/* ============================================
+   VARIABLES — Palette centralisée
+   ============================================ */
+
+body.light {
+  --nav-bg: rgba(255, 252, 246, 0.78);
+  --nav-bg-scrolled: rgba(255, 252, 246, 0.92);
+  --nav-border: rgba(36, 49, 39, 0.12);
+  --nav-border-scrolled: rgba(36, 49, 39, 0.18);
+  --nav-shadow: 0 10px 30px rgba(36, 49, 39, 0.08), 0 2px 6px rgba(36, 49, 39, 0.04);
+  --nav-shadow-scrolled: 0 14px 40px rgba(36, 49, 39, 0.14), 0 4px 10px rgba(36, 49, 39, 0.06);
+  --nav-text: #243127;
+  --nav-text-muted: #2d3a30;
+  --nav-accent: #2d3a30;
+  --nav-accent-strong: #1a2620;
+  --nav-surface: rgba(255, 252, 246, 0.65);
+  --nav-surface-hover: rgba(36, 49, 39, 0.06);
+  --nav-surface-active: rgba(36, 49, 39, 0.1);
+  --nav-focus-ring: rgba(36, 49, 39, 0.45);
+  --nav-progress: #2d3a30;
+  --nav-tooltip-bg: #243127;
+  --nav-tooltip-text: #fffcf6;
+}
+
+body.dark {
+  --nav-bg: rgba(8, 28, 21, 0.78);
+  --nav-bg-scrolled: rgba(8, 28, 21, 0.92);
+  --nav-border: rgba(230, 244, 236, 0.1);
+  --nav-border-scrolled: rgba(230, 244, 236, 0.18);
+  --nav-shadow: 0 12px 32px rgba(0, 0, 0, 0.28), 0 2px 8px rgba(0, 0, 0, 0.18);
+  --nav-shadow-scrolled: 0 16px 44px rgba(0, 0, 0, 0.4), 0 4px 12px rgba(0, 0, 0, 0.28);
+  --nav-text: #e6f4ec;
+  --nav-text-muted: #e6f4ec;
+  --nav-accent: #e6f4ec;
+  --nav-accent-strong: #ffffff;
+  --nav-surface: rgba(255, 255, 255, 0.06);
+  --nav-surface-hover: rgba(255, 255, 255, 0.1);
+  --nav-surface-active: rgba(255, 255, 255, 0.14);
+  --nav-focus-ring: rgba(230, 244, 236, 0.55);
+  --nav-progress: #e6f4ec;
+  --nav-tooltip-bg: #e6f4ec;
+  --nav-tooltip-text: #081c15;
+}
+
+/* ============================================
+   SKIP LINK — Accessibilité WCAG AAA
+   ============================================
+   Lien invisible qui apparaît uniquement quand un utilisateur clavier
+   appuie sur Tab depuis le tout début de la page. Permet aux personnes
+   utilisant un lecteur d'écran ou la navigation clavier de sauter
+   directement au contenu, sans avoir à parcourir toute la navbar. */
+
+.skip-link {
+  position: fixed;
+  top: 0;
+  left: 50%;
+  transform: translate(-50%, -120%); /* Caché au-dessus de la viewport */
+  z-index: 1100;
+
+  padding: 0.75rem 1.25rem;
+  border-radius: 0 0 0.85rem 0.85rem;
+
+  background: var(--nav-tooltip-bg);
+  color: var(--nav-tooltip-text);
+
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+  transition: transform 0.25s ease;
+}
+
+.skip-link:focus-visible {
+  transform: translate(-50%, 0); /* Apparaît en haut au focus */
+  outline: 2px solid var(--nav-focus-ring);
+  outline-offset: 2px;
+}
+
+/* ============================================
+   NAVBAR — Container principal
+   ============================================ */
+
+.navbar {
+  position: fixed;
+  top: 0.6rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1000;
+
+  width: min(96%, 92.5rem);
+  margin: 0 auto clamp(0.8rem, 2vw, 1.2rem);
+  padding: clamp(0.45rem, 1vw, 0.8rem) clamp(0.75rem, 2vw, 1.1rem);
+
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: clamp(1rem, 2vw, 1.8rem);
+
+  border-radius: clamp(1rem, 2vw, 1.35rem);
+  overflow: hidden; /* Pour que la progress bar respecte le border-radius */
+
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  backdrop-filter: blur(14px) saturate(140%);
+
+  background: var(--nav-bg);
+  border: 1px solid var(--nav-border);
+  box-shadow: var(--nav-shadow);
+
+  /* Animation d'entrée au chargement */
+  animation: navbarFadeIn 0.6s ease-out 0.15s backwards;
+
+  transition:
+    background-color 0.35s ease,
+    border-color 0.35s ease,
+    box-shadow 0.35s ease,
+    padding 0.35s ease,
+    top 0.35s ease;
+}
+
+/* ============================================
+   ÉTAT SCROLLED — navbar densifiée au scroll
+   ============================================
+   Quand l'utilisateur scrolle, la navbar :
+   - devient plus opaque (meilleure lisibilité)
+   - a une ombre plus marquée (meilleure séparation)
+   - se compacte légèrement (effet "stick") */
+
+.navbar.scrolled {
+  background: var(--nav-bg-scrolled);
+  border-color: var(--nav-border-scrolled);
+  box-shadow: var(--nav-shadow-scrolled);
+  padding: clamp(0.35rem, 0.8vw, 0.65rem) clamp(0.75rem, 2vw, 1.1rem);
+}
+
+@keyframes navbarFadeIn {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(-1rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+}
+
+/* ============================================
+   PROGRESS BAR — Barre de progression scroll
+   ============================================ */
+
+.scroll-progress {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 0.18rem;
+  background: var(--nav-progress);
+  /* transform-origin permet à la barre de grandir depuis la gauche */
+  transform-origin: left center;
+  /* La valeur scaleX est appliquée via inline style (de 0 à 1) */
+  /* On ne met PAS de transition ici : le scroll est déjà fluide via rAF,
+     et une transition créerait un délai désagréable */
+  opacity: 0.85;
+  pointer-events: none;
+}
+
+/* ============================================
+   BRAND — Logo "HB"
+   ============================================ */
+
+.brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: clamp(3rem, 4vw, 3.6rem);
+  aspect-ratio: 1 / 1;
+
+  border: 2px solid currentColor;
+  border-radius: 50%;
+
+  font-size: clamp(1.25rem, 2vw, 1.55rem);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  text-indent: 0.04em;
+
+  color: var(--nav-text);
+  text-decoration: none;
+
+  transition: transform 0.25s ease, opacity 0.25s ease;
+  flex-shrink: 0;
+}
+
+.brand:hover {
+  transform: translateY(-1px);
+  opacity: 0.9;
+}
+
+/* ============================================
+   NAV CONTENT
+   ============================================ */
+
+.nav-content {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: clamp(1rem, 2vw, 1.8rem);
+  min-width: 0;
+}
+
+/* ============================================
+   NAV LINKS — avec état "active" pour la section visible
+   ============================================ */
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(0.8rem, 1.5vw, 1.4rem);
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+.nav-links a {
+  position: relative;
+  font-size: clamp(0.85rem, 1vw, 0.96rem);
+  font-weight: 600;
+  color: var(--nav-text-muted);
+  text-decoration: none;
+  white-space: nowrap;
+  padding: 0.3rem 0.1rem;
+  opacity: 0.75; /* Liens non-actifs légèrement atténués */
+  transition: color 0.25s ease, opacity 0.25s ease, transform 0.25s ease;
+}
+
+.nav-links a:hover {
+  opacity: 1;
+  transform: translateY(-1px);
+}
+
+/* Lien actif : la section correspondante est visible à l'écran */
+.nav-links a.active {
+  opacity: 1;
+  color: var(--nav-accent-strong);
+  font-weight: 700;
+}
+
+/* Soulignement animé */
+.nav-links a::after {
+  content: "";
+  position: absolute;
+  bottom: 0.05rem;
+  left: 0.1rem;
+  right: 0.1rem;
+  height: 0.14rem;
+  width: 0;
+  border-radius: 999px;
+  background: var(--nav-accent);
+  transition: width 0.3s ease;
+}
+
+.nav-links a:hover::after {
+  width: calc(100% - 0.2rem);
+}
+
+/* Soulignement permanent sur le lien actif */
+.nav-links a.active::after {
+  width: calc(100% - 0.2rem);
+  background: var(--nav-accent-strong);
+}
+
+/* ============================================
+   NAV ACTIONS — Switcher langue + thème
+   ============================================ */
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.45rem, 1vw, 0.65rem);
+  flex-shrink: 0;
+}
+
+.language-switcher {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.35rem 0.5rem;
+  border-radius: 0.9rem;
+  background: var(--nav-surface);
+  border: 1px solid var(--nav-border);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+
+.language-flag-btn {
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  padding: 0.35rem;
+  border-radius: 0.65rem;
+  opacity: 0.7;
+  transition: opacity 0.25s ease, transform 0.25s ease, background-color 0.25s ease;
+}
+
+.language-flag-btn:hover {
+  opacity: 1;
+  transform: scale(1.08);
+}
+
+.language-flag-btn.active {
+  opacity: 1;
+  background: var(--nav-surface-active);
+}
+
+.flag-icon {
+  width: clamp(1rem, 1.5vw, 1.2rem);
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  display: block;
+  -webkit-user-drag: none;
+  user-select: none;
+}
+
+/* ============================================
+   THEME TOGGLE — Bouton avec icône Lucide + tooltip enrichi
+   ============================================ */
+
+.theme-toggle {
+  position: relative; /* Pour ancrer le tooltip */
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+
+  border: 1px solid var(--nav-border);
+  padding: 0.55rem 0.9rem;
+  border-radius: 0.9rem;
+
+  font-size: clamp(0.82rem, 1vw, 0.92rem);
+  font-weight: 600;
+
+  background: var(--nav-surface);
+  color: var(--nav-text);
+
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.theme-toggle:hover {
+  transform: translateY(-2px);
+  background: var(--nav-surface-hover);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.08);
+}
+
+.theme-toggle svg {
+  flex-shrink: 0;
+  /* Petite animation au changement de thème */
+  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.theme-toggle:hover svg {
+  transform: rotate(15deg);
+}
+
+/* Tooltip enrichi : montre le prochain état du cycle au hover/focus
+   → "→ Sombre" / "→ Auto" / "→ Clair" */
+.theme-toggle::before {
+  content: attr(data-tooltip);
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  left: 50%;
+  transform: translateX(-50%) translateY(-0.3rem);
+
+  padding: 0.4rem 0.7rem;
+  border-radius: 0.5rem;
+
+  background: var(--nav-tooltip-bg);
+  color: var(--nav-tooltip-text);
+
+  font-size: 0.78rem;
+  font-weight: 600;
+  white-space: nowrap;
+
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* Apparition au hover ET au focus clavier (accessible) */
+.theme-toggle:hover::before,
+.theme-toggle:focus-visible::before {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* ============================================
+   BURGER — Bouton menu mobile
+   ============================================ */
+
+.burger-btn {
+  display: none;
+  justify-self: end;
+
+  width: 2.75rem;
+  aspect-ratio: 1 / 1;
+
+  border: 1px solid var(--nav-border);
+  border-radius: 0.85rem;
+  background: var(--nav-surface);
+  cursor: pointer;
+  position: relative;
+  transition: background-color 0.25s ease;
+}
+
+.burger-btn:hover {
+  background: var(--nav-surface-hover);
+}
+
+.burger-btn span {
+  display: block;
+  width: 52%;
+  height: 0.12rem;
+  margin: 0.3rem auto;
+  border-radius: 999px;
+  background: var(--nav-text);
+  transition: transform 0.25s ease, opacity 0.25s ease;
+}
+
+.burger-btn.active span:nth-child(1) {
+  transform: translateY(0.42rem) rotate(45deg);
+}
+
+.burger-btn.active span:nth-child(2) {
+  opacity: 0;
+}
+
+.burger-btn.active span:nth-child(3) {
+  transform: translateY(-0.42rem) rotate(-45deg);
+}
+
+/* ============================================
+   FOCUS VISIBLE — Accessibilité clavier
+   ============================================ */
+
+.brand:focus-visible,
+.nav-links a:focus-visible,
+.language-flag-btn:focus-visible,
+.theme-toggle:focus-visible,
+.burger-btn:focus-visible {
+  outline: 2px solid var(--nav-focus-ring);
+  outline-offset: 3px;
+  border-radius: 0.5rem;
+}
+
+/* ============================================
+   RESPONSIVE — Tablette & Mobile (≤ 1180px)
+   ============================================ */
+
+@media (max-width: 1180px) {
+  .navbar {
+    grid-template-columns: auto auto;
+    /* On désactive overflow:hidden pour que le menu déroulant soit visible */
+    overflow: visible;
+  }
+
+  /* En mobile, la progress bar reste sur le top de la navbar mais
+     on remet l'overflow hidden uniquement sur la zone qui la contient */
+  .scroll-progress {
+    border-radius: 0 0 1rem 1rem;
+  }
+
+  .burger-btn {
+    display: block;
+  }
+
+  .nav-content {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    transform: translateY(-0.4rem);
+    visibility: hidden;
+
+    transition:
+      max-height 0.35s ease,
+      opacity 0.25s ease,
+      transform 0.25s ease,
+      visibility 0s linear 0.35s;
+  }
+
+  .nav-content.open {
+    max-height: 34rem;
+    opacity: 1;
+    transform: translateY(0);
+    visibility: visible;
+    transition:
+      max-height 0.35s ease,
+      opacity 0.25s ease,
+      transform 0.25s ease,
+      visibility 0s linear 0s;
+  }
+
+  .nav-actions {
+    order: 1;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    gap: 0.7rem;
+  }
+
+  .language-switcher,
+  .theme-toggle {
+    min-height: 2.45rem;
+  }
+
+  .theme-toggle {
+    padding-inline: 1.1rem;
+  }
+
+  /* Sur mobile on cache le tooltip (pas pertinent au tap) */
+  .theme-toggle::before {
+    display: none;
+  }
+
+  /* Liste verticale (plus lisible que grille 2 colonnes avec 7 liens) */
+  .nav-links {
+    order: 2;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .nav-links a {
+    width: 100%;
+    padding: 0.85rem 1rem;
+    border-radius: 0.85rem;
+    text-align: center;
+    background: var(--nav-surface);
+    border: 1px solid transparent;
+    transition: background-color 0.25s ease, border-color 0.25s ease;
+    opacity: 1; /* En mobile on garde l'opacité maximale */
+  }
+
+  .nav-links a:hover {
+    background: var(--nav-surface-hover);
+    border-color: var(--nav-border);
+    transform: none;
+  }
+
+  /* Lien actif sur mobile : fond plus marqué */
+  .nav-links a.active {
+    background: var(--nav-surface-active);
+    border-color: var(--nav-border-scrolled);
+  }
+
+  /* Pas de soulignement en mobile (on a déjà le fond) */
+  .nav-links a::after,
+  .nav-links a.active::after {
+    display: none;
+  }
+}
+
+/* ============================================
+   RESPONSIVE — Mobile (≤ 640px)
+   ============================================ */
+
+@media (max-width: 640px) {
+  .navbar {
+    width: min(94%, 100%);
+    top: 0.45rem;
+    padding: 0.65rem;
+    border-radius: 1rem;
+    margin-bottom: 0;
+    gap: 0.6rem;
+  }
+
+  .navbar.scrolled {
+    padding: 0.55rem 0.65rem;
+  }
+
+  .nav-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: stretch;
+    gap: 0.7rem;
+  }
+
+  .language-switcher {
+    justify-content: center;
+    width: 100%;
+  }
+
+  .theme-toggle {
+    width: 100%;
+    padding-inline: 0.8rem;
+    justify-content: center;
+  }
+
+  .skip-link {
+    font-size: 0.85rem;
+    padding: 0.65rem 1rem;
+  }
+}
+
+/* ============================================
+   ACCESSIBILITÉ — Reduced Motion
+   ============================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  .navbar,
+  .brand,
+  .nav-links a,
+  .nav-links a::after,
+  .language-flag-btn,
+  .theme-toggle,
+  .theme-toggle::before,
+  .theme-toggle svg,
+  .burger-btn,
+  .burger-btn span,
+  .nav-content,
+  .skip-link {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+
+  .navbar {
+    animation: none !important;
+  }
+
+  .brand:hover,
+  .nav-links a:hover,
+  .language-flag-btn:hover,
+  .theme-toggle:hover,
+  .theme-toggle:hover svg {
+    transform: none !important;
+  }
+}

@@ -1,0 +1,496 @@
+/* ============================================
+   VARIABLES — Palette des Certifications
+   ============================================ */
+
+body.light {
+  --cert-card-bg: rgba(255, 252, 246, 0.65);
+  --cert-card-border: rgba(60, 70, 60, 0.1);
+  --cert-card-shadow: 0 12px 28px rgba(60, 70, 60, 0.07);
+  --cert-card-shadow-hover: 0 20px 42px rgba(60, 70, 60, 0.14);
+
+  --cert-group-label: #243127;
+
+  --cert-topic-bg: rgba(45, 90, 61, 0.07);
+  --cert-topic-text: #2d5a3d;
+  --cert-topic-border: rgba(45, 90, 61, 0.12);
+
+  --cert-verify-color: #2d5a3d;
+  --cert-course-count: rgba(60, 70, 60, 0.65);
+
+  --cert-coursera-accent: #0056D2;
+  --cert-coursera-border: rgba(0, 86, 210, 0.18);
+  --cert-coursera-badge-bg: rgba(0, 86, 210, 0.1);
+  --cert-coursera-badge-text: #0056D2;
+  --cert-coursera-badge-border: rgba(0, 86, 210, 0.22);
+
+  --cert-honoris-accent: #7B1F2A;
+  --cert-honoris-border: rgba(123, 31, 42, 0.18);
+  --cert-honoris-badge-bg: rgba(123, 31, 42, 0.1);
+  --cert-honoris-badge-text: #7B1F2A;
+  --cert-honoris-badge-border: rgba(123, 31, 42, 0.22);
+}
+
+body.dark {
+  --cert-card-bg: rgba(255, 255, 255, 0.04);
+  --cert-card-border: rgba(230, 244, 236, 0.08);
+  --cert-card-shadow: 0 14px 32px rgba(0, 0, 0, 0.28);
+  --cert-card-shadow-hover: 0 22px 48px rgba(0, 0, 0, 0.46);
+
+  --cert-group-label: #e6f4ec;
+
+  --cert-topic-bg: rgba(183, 228, 199, 0.08);
+  --cert-topic-text: #b7e4c7;
+  --cert-topic-border: rgba(183, 228, 199, 0.15);
+
+  --cert-verify-color: #b7e4c7;
+  --cert-course-count: rgba(230, 244, 236, 0.55);
+
+  --cert-coursera-accent: #4A90F0;
+  --cert-coursera-border: rgba(74, 144, 240, 0.25);
+  --cert-coursera-badge-bg: rgba(74, 144, 240, 0.14);
+  --cert-coursera-badge-text: #74B0F8;
+  --cert-coursera-badge-border: rgba(74, 144, 240, 0.3);
+
+  --cert-honoris-accent: #C77885;
+  --cert-honoris-border: rgba(199, 120, 133, 0.25);
+  --cert-honoris-badge-bg: rgba(199, 120, 133, 0.14);
+  --cert-honoris-badge-text: #DDA8B0;
+  --cert-honoris-badge-border: rgba(199, 120, 133, 0.3);
+}
+
+/* ============================================
+   SECTION
+   ============================================ */
+
+.certifications-section {
+  width: 100%;
+}
+
+.certifications-header {
+  text-align: center;
+  margin-bottom: clamp(2rem, 4vw, 3rem);
+}
+
+/* ============================================
+   LABELS DE GROUPES (au-dessus du grid)
+   ============================================
+   Layout aligné avec le grid : 1fr | 2fr
+   pour que chaque label soit au-dessus de sa colonne
+*/
+.certifications-group-labels {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: clamp(1.2rem, 2.5vw, 2rem);
+  max-width: 80rem;
+  margin: 0 auto 1rem;
+}
+
+.certifications-group-label {
+  margin: 0;
+  padding-bottom: 0.6rem;
+
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--cert-group-label);
+
+  border-bottom: 2px solid;
+  position: relative;
+}
+
+.certifications-group-label-honoris .certifications-group-label {
+  border-bottom-color: var(--cert-honoris-border);
+}
+
+.certifications-group-label-coursera .certifications-group-label {
+  border-bottom-color: var(--cert-coursera-border);
+}
+
+.certifications-group-label::after {
+  content: "";
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 3rem;
+  height: 2px;
+}
+
+.certifications-group-label-honoris .certifications-group-label::after {
+  background: var(--cert-honoris-accent);
+}
+
+.certifications-group-label-coursera .certifications-group-label::after {
+  background: var(--cert-coursera-accent);
+}
+
+/* ============================================
+   GRID UNIFIÉ — 3 colonnes
+   ============================================
+   IMPORTANT : 1 seul grid pour TOUTES les cards.
+   grid-auto-rows: 1fr → toutes les rangées ont la
+   même hauteur, basée sur la card la plus grande.
+   → Honoris et Coursera sont parfaitement alignés.
+*/
+.certifications-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  /* Toutes les rangées ont la même hauteur */
+  grid-auto-rows: 1fr;
+  gap: clamp(1rem, 2vw, 1.4rem);
+
+  max-width: 80rem;
+  margin: 0 auto;
+}
+
+/* ============================================
+   CARD — Remplit la cellule grid
+   ============================================ */
+
+.certification-card {
+  position: relative;
+  width: 100%;
+  height: 100%;
+
+  opacity: 0;
+  transform: translateY(1.2rem);
+  transition:
+    opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--card-delay, 0ms);
+}
+
+.certification-card.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.certification-card-button {
+  width: 100%;
+  height: 100%;
+
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+
+  padding: 1.15rem 1.2rem 1rem;
+
+  border: 1px solid var(--cert-card-border);
+  border-radius: 1.15rem;
+
+  background: var(--cert-card-bg);
+  box-shadow: var(--cert-card-shadow);
+
+  cursor: pointer;
+  text-align: left;
+
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
+
+  font: inherit;
+  color: inherit;
+}
+
+.certification-card[data-provider="coursera"] .certification-card-button {
+  border-top: 3px solid var(--cert-coursera-accent);
+}
+
+.certification-card[data-provider="honoris"] .certification-card-button {
+  border-top: 3px solid var(--cert-honoris-accent);
+}
+
+.certification-card-button:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--cert-card-shadow-hover);
+}
+
+.certification-card[data-provider="coursera"] .certification-card-button:hover {
+  border-color: var(--cert-coursera-border);
+}
+
+.certification-card[data-provider="honoris"] .certification-card-button:hover {
+  border-color: var(--cert-honoris-border);
+}
+
+.certification-card-button:focus-visible {
+  outline: 2px solid var(--cert-verify-color);
+  outline-offset: 3px;
+}
+
+/* ============================================
+   HEADER
+   ============================================ */
+
+.certification-card-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.certification-provider {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+
+.certification-provider-logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.certification-provider-name {
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.certification-card[data-provider="coursera"] .certification-provider-name {
+  color: var(--cert-coursera-accent);
+}
+
+.certification-card[data-provider="honoris"] .certification-provider-name {
+  color: var(--cert-honoris-accent);
+}
+
+.certification-card-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.certification-year {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  font-style: normal;
+}
+
+/* ============================================
+   BADGES
+   ============================================ */
+
+.certification-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.28rem;
+
+  padding: 0.22rem 0.5rem;
+  border-radius: 999px;
+
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  white-space: nowrap;
+
+  border: 1px solid;
+}
+
+.certification-badge-blockchain {
+  background: var(--cert-honoris-badge-bg);
+  color: var(--cert-honoris-badge-text);
+  border-color: var(--cert-honoris-badge-border);
+}
+
+.certification-badge-verified {
+  background: var(--cert-coursera-badge-bg);
+  color: var(--cert-coursera-badge-text);
+  border-color: var(--cert-coursera-badge-border);
+}
+
+/* ============================================
+   TITRE & PARTNER
+   ============================================ */
+
+.certification-card-title {
+  margin: 0;
+  font-size: 1.02rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--text-primary);
+  letter-spacing: -0.01em;
+
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.certification-card-partner {
+  margin: 0;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  font-style: italic;
+  line-height: 1.4;
+}
+
+/* ============================================
+   TOPICS
+   ============================================ */
+
+.certification-topics {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.32rem;
+  align-content: flex-start;
+}
+
+.certification-topic,
+.certification-topic-more {
+  padding: 0.2rem 0.5rem;
+  border-radius: 0.5rem;
+
+  background: var(--cert-topic-bg);
+  border: 1px solid var(--cert-topic-border);
+  color: var(--cert-topic-text);
+
+  font-size: 0.7rem;
+  font-weight: 600;
+}
+
+.certification-topic-more {
+  background: transparent;
+  border-style: dashed;
+  opacity: 0.7;
+}
+
+/* ============================================
+   SPACER
+   ============================================ */
+
+.certification-card-spacer {
+  flex: 1;
+  min-height: 0.5rem;
+}
+
+/* ============================================
+   FOOTER : nombre de cours + Vérifier ↗
+   ============================================ */
+
+.certification-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+
+  padding-top: 0.6rem;
+  border-top: 1px solid var(--cert-card-border);
+}
+
+/* Indicateur du nombre de cours, à gauche du footer */
+.certification-course-count {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--cert-course-count);
+  font-style: italic;
+}
+
+.certification-verify-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+
+  margin-left: auto;
+  padding: 0.2rem 0;
+
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--cert-verify-color);
+
+  transition: gap 0.25s ease;
+}
+
+.certification-card-button:hover .certification-verify-link {
+  gap: 0.5rem;
+}
+
+.certification-verify-icon {
+  transition: transform 0.3s ease;
+}
+
+.certification-card-button:hover .certification-verify-icon {
+  transform: translate(2px, -2px);
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================
+   - Tablette ≤ 900px : grid 2 cols (Honoris + 1 Coursera)
+   - Mobile ≤ 600px : grid 1 col
+*/
+
+@media (max-width: 900px) {
+  .certifications-group-labels {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .certifications-group-label-coursera {
+    margin-top: 1.5rem;
+  }
+
+  /* Sur tablette, on affiche : 1 ligne par certif Honoris,
+     puis Coursera en 2 cols */
+  .certifications-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .certifications-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* Sur mobile, garde quand même les hauteurs naturelles */
+  .certifications-grid {
+    grid-auto-rows: auto;
+  }
+}
+
+@media (max-width: 480px) {
+  .certification-card-button {
+    padding: 1rem 1rem 0.9rem;
+  }
+
+  .certification-card-title {
+    font-size: 0.96rem;
+  }
+}
+
+/* ============================================
+   ACCESSIBILITÉ
+   ============================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  .certification-card {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .certification-card-button:hover,
+  .certification-card-button:hover .certification-verify-icon,
+  .certification-card-button:hover .certification-verify-link {
+    transform: none !important;
+    gap: 0.3rem !important;
+  }
+}

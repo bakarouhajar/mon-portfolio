@@ -1,0 +1,695 @@
+{
+  "loading": "Loading...",
+  "home": "Home",
+  "themeSystem": "Auto",
+  "skipToContent": "Skip to main content",
+  "availability": "Open to opportunities",
+  "location": "Antibes, France",
+  "contactMe": "Contact me",
+  "name": "Hajar BAKAROU",
+  "title": "Software Engineer",
+  "subtitle": "MIAGE . AI . Sustainable IT",
+  "intro": "Hello, I am",
+  "description": "Software engineer specialized in MIAGE, I combine mastery of the software lifecycle from design to production, with a dual specialization in Artificial Intelligence and the challenges of sustainable IT. I aim to put my skills at the service of projects with strong positive impact.",
+  "themeLightShort": "Light",
+  "themeDarkShort": "Dark",
+  "about": "About",
+  "projects": "Projects",
+  "skills": "Skills",
+  "contact": "Contact",
+  "experience": "Experience",
+  "certifications": "Certifications",
+  "phoneLabel": "Phone",
+  "emailLabel": "Email",
+  "linkedinLabel": "LinkedIn",
+  "githubLabel": "GitHub",
+  "locationLabel": "Location",
+  "education": {
+    "kicker": "Education",
+    "title": "My background",
+    "intro": "An academic journey progressively built around software engineering, artificial intelligence, and the environmental challenges of digital technologies.",
+    "items": [
+      {
+        "period": "2024 - 2025",
+        "title": "Master's in Sustainable IT (NumRes)",
+        "school": "Université Côte d'Azur",
+        "description": "Software eco-design and Green IT.\nDigital governance, GDPR compliance and CSR.\nEnvironmental footprint assessment of IT systems.",
+        "image": "/images/unica.jpg"
+      },
+      {
+        "period": "2023 - 2024",
+        "title": "Master's in Applied Artificial Intelligence (Dual degree)",
+        "school": "Université Côte d'Azur",
+        "description": "Machine Learning and Deep Learning.\nNatural Language Processing (NLP).\nData Mining and data analysis.",
+        "image": "/images/unica.jpg"
+      },
+      {
+        "period": "2021 - 2024",
+        "title": "State Engineering Degree in Computer Science and Networks, MIAGE option",
+        "school": "Moroccan School of Engineering Sciences (EMSI), Marrakech",
+        "description": "Full-stack software design and development.\nDatabases and distributed systems.\nProject management and agile methodologies.",
+        "image": "/images/emsi.png"
+      },
+      {
+        "period": "2019 - 2021",
+        "title": "Specialized Technician Diploma in Computer Networks",
+        "school": "Specialized Institute of Management and Computing (ISGI), Marrakech",
+        "description": "Network administration and configuration (LAN, WAN, VPN).\nSystems security and network protocols.\nIntroduction to programming (algorithms and C language), the starting point of my passion for software engineering.",
+        "image": "/images/isgi.png"
+      },
+      {
+        "period": "2018 - 2019",
+        "title": "B1 Certification in German",
+        "school": "SCHILLER German Language Center, Marrakech",
+        "description": "Intermediate German courses (B1 level).",
+        "image": "/images/schiller.png"
+      },
+      {
+        "period": "2015 - 2018",
+        "title": "International Baccalaureate - Mathematical Sciences A",
+        "school": "Lycée Zerktouni, Marrakech",
+        "image": "/images/zerktouni.png"
+      }
+    ]
+  },
+  "experienceSection": {
+    "kicker": "Experience",
+    "title": "My professional journey",
+    "intro": "Diverse experiences, from AI research to deploying business software, which taught me to be both technically rigorous and adaptable in very different contexts.",
+    "helper": "Click on a timeline experience to explore the details.",
+    "timelineAriaLabel": "Professional experiences",
+    "overviewLabel": "Overview",
+    "close": "Close",
+    "badges": {
+      "active": "Active",
+      "inactive": "Click"
+    },
+    "items": [
+      {
+        "period": "May 2024 - September 2025",
+        "role": "AI Engineer (internships)",
+        "company": "I3S",
+        "location": "Sophia Antipolis, France",
+        "description": "Three-phase structured experience at the I3S laboratory, contributing to the KIDOS project, which aims to automatically detect cyberbullying in multi-participant conversations. The project is built around three complementary tasks: abuse detection (ABD), behavior analysis (BBA), and role identification (BPI).\n\n▸ Phase 1 (May - Oct 2024): Corpus preprocessing and text embedding generation with CamemBERT, FlauBERT, mBERT, GPT-4, and Gemini. Implementation of initial detection models based solely on text features.\n\n▸ Phase 2 (Nov 2024 - Mar 2025): Development of multimodal approaches combining text representations and conversational graphs, as part of a DS4H excellence scholarship.\n\n▸ Phase 3 (Apr - Sep 2025): Design and evaluation of fusion strategies (Early, Late, Hybrid) integrating textual and structural features from conversation graphs.",
+        "stack": [
+          "Python",
+          "NLP",
+          "Transformers",
+          "CamemBERT",
+          "mBERT",
+          "GPT-4",
+          "Gemini",
+          "Graph Neural Networks",
+          "scikit-learn",
+          "Pandas",
+          "NumPy"
+        ],
+        "logo": "/images/i3s.png"
+      },
+      {
+        "period": "July - September 2023",
+        "role": "Software Engineer (internship)",
+        "company": "Norsys Africa",
+        "location": "Marrakech, Morocco",
+        "description": "Design and development of a multi-vendor marketplace for physical and virtual products based on Magento 2, covering three user profiles: Customer, Vendor, and Administrator.\n\n▸ Participation in the entire development cycle: requirements analysis, modeling (UML), implementation, and production deployment of an MVP delivered in 5 sprints.\n\n▸ Development of key e-commerce features: user account management, product catalog, cart, orders, online payment, and secure download of virtual products.\n\n▸ Implementation of a modular Magento 2 architecture (MVVM) following development best practices.\n\n▸ Working with Agile Scrum methodology: sprint planning, daily meetings, sprint reviews, and tracking via ClickUp.\n\n▸ Bug management, testing, and traceability throughout the project in a continuous improvement approach.",
+        "stack": [
+          "Magento 2",
+          "PHP",
+          "JavaScript",
+          "HTML",
+          "CSS",
+          "MySQL",
+          "Docker",
+          "GitLab",
+          "ClickUp",
+          "Agile Scrum",
+          "UML"
+        ],
+        "logo": "/images/norsys.png"
+      },
+      {
+        "period": "July - September 2022",
+        "role": "Software Engineer (internship)",
+        "company": "Staport",
+        "location": "Marrakech, Morocco",
+        "description": "Autonomous design and development of a web application for SIM card management and employee assignments on construction sites, in a high-turnover construction sector.\n\n▸ Needs analysis: tracking SIM cards assigned to employees and managing frequent changes (departures, arrivals, reassignments between sites).\n\n▸ Application design with UML to model employee, site, and SIM card management.\n\n▸ Development of a system to visualize, for each construction site, the present employees (foreman, site manager, team, etc.) as well as the SIM cards and associated contact information.\n\n▸ Implementation of key features: adding, editing, and searching for employees, SIM card assignment and reassignment, site management, and visualization as an interactive directory.\n\n▸ Setup of an authentication system and access rights management for sensitive information (phone numbers, contacts).\n\n▸ Development of dynamic interfaces with AJAX and validation handling (formats, required fields, user errors).\n\n▸ Project carried out autonomously with adaptation to the business constraints of the construction sector.",
+        "stack": [
+          "Java",
+          "Spring",
+          "JavaScript",
+          "AJAX",
+          "HTML",
+          "CSS",
+          "Bootstrap",
+          "MySQL",
+          "GitHub",
+          "UML"
+        ],
+        "logo": "/images/staport.png"
+      }
+    ]
+  },
+  "projectsSection": {
+    "kicker": "My work",
+    "title": "Projects",
+    "intro": "A selection of academic and personal projects.",
+    "filters": {
+      "all": "All",
+      "web": "Web",
+      "mobile": "Mobile",
+      "data": "Data / AI",
+      "academic": "Academic",
+      "ai" : "AI"
+    },
+    "ui": {
+      "viewDetails": "View details",
+      "close": "Close",
+      "context": "Context",
+      "challenges": "Challenges",
+      "solutions": "Solutions",
+      "stack": "Tech stack",
+      "year": "Year",
+      "role": "Role",
+      "private": "Private",
+      "noProjectsFound": "No projects in this category.",
+      "demo": "Demo",
+      "hasVideo": "Video available",
+      "previousMedia": "Previous media",
+      "nextMedia": "Next media",
+      "videoNotSupported": "Your browser does not support video playback."
+    },
+    "items": [
+      {
+        "id": "ibdaa",
+        "title": "IBDAA",
+        "shortDescription": "Multi-vendor e-commerce platform for physical and digital products (secured photos).",
+        "category": "web",
+        "featured": true,
+        "year": "2023",
+        "role": "Full Stack Developer",
+        "thumbnail": "/images/projects/Ibdaa.png",
+        "media": [
+          {
+            "type": "video",
+            "src": "https://a2syoydohfvhsjsu.public.blob.vercel-storage.com/Ibdaa.mp4",
+            "poster": "/images/projects/Ibdaa.png"
+          }
+        ],
+        "context": "Project carried out during an internship at Norsys Africa, aimed at designing and developing a marketplace for physical and virtual products based on Magento 2, allowing the sale of physical and digital products through a multi-vendor system.",
+        "challenges": [
+          "Design of a multi-vendor architecture with role management (customer, vendor, admin)",
+          "Securing digital products (images) against illegal downloads (watermark, restrictions)",
+          "Setup of a payment system and digital content delivery",
+          "Managing the complexity of Magento 2 and its MVVM architecture",
+          "Optimizing user experience for search, filtering, and purchase"
+        ],
+        "solutions": [
+          "Implementation of a marketplace based on Magento 2 with modular architecture",
+          "Image protection system: dynamic watermark + right-click blocking",
+          "Automation of the purchase process with secure delivery via user space",
+          "Use of Scrum to organize development and improve collaboration",
+          "Implementation of a robust role and permission management system"
+        ],
+        "stack": [
+          "Magento 2",
+          "PHP 8",
+          "MySQL",
+          "Elasticsearch",
+          "Docker",
+          "GitLab",
+          "Ubuntu",
+          "ClickUp (Scrum)"
+        ]
+      },
+      {
+        "id": "fittracker",
+        "title": "FitTracker",
+        "shortDescription": "Mobile fitness tracking app with AI-powered personalized recommendations.",
+        "category": "mobile",
+        "featured": true,
+        "year": "2024",
+        "role": "Mobile Developer (Flutter)",
+        "thumbnail": "/images/projects/FitTracker.png",
+        "media": [
+          {
+            "type": "video",
+            "src": "https://a2syoydohfvhsjsu.public.blob.vercel-storage.com/FitTracker.mp4",
+            "poster": "/images/projects/FitTracker.png"
+          }
+        ],
+        "context": "Academic cross-platform development project aimed at designing a complete mobile fitness tracking application, integrating advanced features such as workout planning, nutrition, and AI-based emotion detection.",
+        "challenges": [
+          "Designing a complete mobile application with multiple modules (exercises, nutrition, planning)",
+          "Implementing a recommendation system based on emotion detection",
+          "Managing user data (profile, progress, goals)",
+          "Creating a fluid UX for navigation between multiple features",
+          "Integrating dynamic content (exercise videos, recipes, filters)"
+        ],
+        "solutions": [
+          "Development with Flutter for a high-performance cross-platform app",
+          "Integration of an AI model (TensorFlow Lite) to analyze emotions from images",
+          "Implementation of a personalized exercise recommendation system",
+          "Modular architecture facilitating the management of different features",
+          "Use of Figma to design a modern and intuitive interface"
+        ],
+        "stack": [
+          "Flutter",
+          "TensorFlow Lite",
+          "Figma",
+          "Dwhise"
+        ]
+      },
+      {
+        "id": "cobuild",
+        "title": "CoBuild",
+        "shortDescription": "Collaborative platform to organize and track construction and renovation projects in real time.",
+        "category": "web",
+        "featured": true,
+        "year": "2025",
+        "role": "Full Stack Developer & Product Designer",
+        "thumbnail": "/images/projects/CoBuild.png",
+        "media": [
+          {
+            "type": "video",
+            "src": "https://a2syoydohfvhsjsu.public.blob.vercel-storage.com/CoBuild.mp4",
+            "poster": "/images/projects/CoBuild.png"
+          }
+        ],
+        "context": "Business creation project developed as part of the MIAGE NumRes Master's program, aimed at designing a collaborative digital platform to structure and coordinate construction and renovation projects, particularly in solidarity-based contexts.",
+        "challenges": [
+          "Structuring collaboration between multiple stakeholders (citizens, professionals, local authorities)",
+          "Designing an intuitive platform for non-technical users",
+          "Managing project complexity (tasks, deadlines, roles, budget)",
+          "Ensuring real-time monitoring of construction projects",
+          "Creating a hybrid model between professional tool and solidarity platform"
+        ],
+        "solutions": [
+          "Development of a collaborative platform with project and task management.",
+          "Implementation of a role system (volunteers, professionals, project leaders)",
+          "Creation of a dashboard for progress tracking and activity monitoring",
+          "Integration of a profile search engine based on skills and location",
+          "Accessibility-oriented UX design to facilitate adoption by all users"
+        ],
+        "stack": [
+          "React.js",
+          "Spring Boot",
+          "JWT Authentication",
+          "MongoDB",
+          "REST API"
+        ]
+      },
+      {
+        "id": "sochub",
+        "title": "SocHub",
+        "shortDescription": "Mobile app to discover, manage and create activities with dynamic filtering.",
+        "category": "mobile",
+        "featured": true,
+        "year": "2024",
+        "role": "Mobile Developer",
+        "thumbnail": "/images/projects/SocHub.png",
+        "media": [
+          {
+            "type": "video",
+            "src": "https://a2syoydohfvhsjsu.public.blob.vercel-storage.com/SocHub.mp4",
+            "poster": "/images/projects/SocHub.png"
+          }
+        ],
+        "context": "Academic mobile development project aimed at designing an application allowing users to view, filter and create activities in real time with dynamic data management.",
+        "challenges": [
+          "Implementation of a secure authentication system with error handling",
+          "Dynamic display of an activity list from a database",
+          "Setting up a real-time category filtering system",
+          "Designing fluid navigation with BottomNavigationBar",
+          "Form management for adding activities with data validation"
+        ],
+        "solutions": [
+          "Development of an intuitive mobile interface with Flutter",
+          "Connection to a database to retrieve and display activities dynamically",
+          "Implementation of a filtering system via TabBar to enhance user experience",
+          "Creation of a structured form for adding activities with field validation",
+          "Favorites management and user interaction (add/remove)"
+        ],
+        "stack": [
+          "Flutter",
+          "Dart",
+          "Firebase / Backend API",
+          "Figma"
+        ]
+      },
+      {
+        "id": "matchmate",
+        "title": "MatchMate",
+        "shortDescription": "Real-time geolocation and football field booking application.",
+        "category": "web",
+        "featured": true,
+        "year": "2023",
+        "role": "Full Stack Developer",
+        "thumbnail": "/images/projects/MatchMate.png",
+        "media": [
+          {
+            "type": "video",
+            "src": "https://a2syoydohfvhsjsu.public.blob.vercel-storage.com/MatchMate.mp4",
+            "poster": "/images/projects/MatchMate.png"
+          }
+        ],
+        "context": "Academic project aimed at developing a platform allowing users to easily locate available football fields and manage online bookings, addressing a real need for digitalization in the sector.",
+        "challenges": [
+          "Implementing a geolocation system to display nearby fields",
+          "Managing bookings with availability constraints (dates, times)",
+          "Designing a complex relational database (users, fields, bookings)",
+          "Securing access with user authentication",
+          "Coordinating between web and mobile frontend"
+        ],
+        "solutions": [
+          "Development of a full stack application with React (web) and Flutter (mobile)",
+          "Creation of REST APIs with Spring Boot to manage CRUD operations",
+          "Use of JPA to model relationships between entities (User, Field, Booking)",
+          "Implementation of an authentication system with Spring Security",
+          "Intuitive user interface to facilitate search and booking"
+        ],
+        "stack": [
+          "React.js",
+          "Flutter",
+          "Spring Boot",
+          "Spring Security",
+          "JPA / Hibernate",
+          "MySQL",
+          "Bootstrap"
+        ]
+      },
+      {
+        "id": "emotionai",
+        "title": "EmotionAI",
+        "shortDescription": "Intelligent emotion detection app based on a CNN model and integrated on mobile.",
+        "category": "ai",
+        "featured": true,
+        "year": "2024",
+        "role": "AI & Mobile Developer",
+        "thumbnail": "/images/projects/EmotionAi.png",
+        "media": [
+          {
+            "type": "video",
+            "src": "https://a2syoydohfvhsjsu.public.blob.vercel-storage.com/EmotionAi.mp4",
+            "poster": "/images/projects/EmotionAi.png"
+          }
+        ],
+        "context": "Academic project aimed at developing a facial recognition application capable of detecting and interpreting human emotions from images, combining Deep Learning and mobile development.",
+        "challenges": [
+          "Building a Deep Learning model capable of accurately classifying emotions",
+          "Handling the variability of facial expressions and lighting conditions",
+          "Optimizing model performance for mobile use",
+          "Integrating the trained model into a Flutter application",
+          "Ensuring a fluid user experience despite AI processing"
+        ],
+        "solutions": [
+          "Development of a CNN model with TensorFlow/Keras for emotion classification",
+          "Image preprocessing (48x48 grayscale, normalization, data splitting)",
+          "Model training and evaluation with performance metrics (accuracy, confusion matrix)",
+          "Conversion of the model to TensorFlow Lite for mobile integration",
+          "Creation of a Flutter application enabling real-time inference"
+        ],
+        "stack": [
+          "Python",
+          "TensorFlow",
+          "Keras",
+          "NumPy",
+          "Matplotlib",
+          "Flutter",
+          "Firebase",
+          "TensorFlow Lite"
+        ]
+      }
+    ]
+  },
+  "skillsSection": {
+    "kicker": "What I master",
+    "title": "Skills",
+    "intro": "An overview of the technologies, tools and methods I use.",
+    "softSkillsTitle": "Soft skills",
+
+    "ui": {
+      "showMore": "Show more",
+      "showLess": "Show less"
+    },
+
+    "categories": {
+      "languages": "Languages",
+      "webFrameworks": "Web & Frameworks",
+      "mobile": "Mobile",
+      "databases": "Databases",
+      "devops": "DevOps & CI/CD",
+      "ai": "AI / Machine Learning",
+      "tools": "Tools & Methods"
+    },
+
+    "hardSkills": {
+      "languages": [
+        { "name": "Java", "icon": "java" },
+        { "name": "Python", "icon": "python" },
+        { "name": "JavaScript", "icon": "javascript" },
+        { "name": "PHP", "icon": "php" },
+        { "name": "C#", "icon": "csharp" },
+        { "name": "C", "icon": "c" }
+      ],
+      "webFrameworks": [
+        { "name": "React", "icon": "react" },
+        { "name": "Spring Boot", "icon": "spring" },
+        { "name": "Django", "icon": "django" },
+        { "name": "Symfony", "icon": "symfony" },
+        { "name": "Angular", "icon": "angular" },
+        { "name": "Magento", "icon": "magento" }
+      ],
+      "mobile": [
+        { "name": "Flutter", "icon": "flutter" },
+        { "name": "Kotlin", "icon": "kotlin" },
+        { "name": "Gradle", "icon": "gradle" }
+      ],
+      "databases": [
+        { "name": "MySQL", "icon": "mysql" },
+        { "name": "MongoDB", "icon": "mongodb" },
+        { "name": "Firebase", "icon": "firebase" },
+        { "name": "Oracle", "icon": "oracle" }
+      ],
+      "devops": [
+        { "name": "Docker", "icon": "docker" },
+        { "name": "Git", "icon": "git" },
+        { "name": "GitHub", "icon": "github" },
+        { "name": "Jenkins", "icon": "jenkins" },
+        { "name": "Kubernetes", "icon": "kubernetes" },
+        { "name": "Selenium", "icon": "selenium" },
+        { "name": "GitLab", "icon": "gitlab" }
+      ],
+      "ai": [
+        { "name": "TensorFlow", "icon": "tensorflow" },
+        { "name": "PyTorch", "icon": "pytorch" },
+        { "name": "scikit-learn", "icon": "scikit" },
+        { "name": "HuggingFace", "icon": "huggingface" },
+        { "name": "NLP" },
+        { "name": "spaCy" }
+      ],
+      "tools": [
+        { "name": "Agile", "icon": "agile" },
+        { "name": "Scrum", "icon": "scrum" },
+        { "name": "Kanban", "icon": "kanban" },
+        { "name": "Jira", "icon": "jira" },
+        { "name": "Trello", "icon": "trello" },
+        { "name": "ClickUp", "icon": "clickup" },
+        { "name": "UML", "icon": "uml" },
+        { "name": "Merise", "icon": "merise" }
+      ]
+    },
+
+    "softSkills": [
+      {
+        "key": "teamwork",
+        "title": "Teamwork",
+        "description": "Collaboration and active listening within multidisciplinary teams."
+      },
+      {
+        "key": "initiative",
+        "title": "Initiative",
+        "description": "Proactive in driving projects forward and anticipating needs."
+      },
+      {
+        "key": "adaptability",
+        "title": "Adaptability",
+        "description": "Fast learning and ability to adjust to new technologies."
+      },
+      {
+        "key": "rigor",
+        "title": "Rigor",
+        "description": "Attention to detail, code quality, and adherence to best practices."
+      }
+    ],
+
+    "other": {
+      "label": "Visual content creation",
+      "description": "Complementary skills in video and photo editing."
+    }
+  },
+  "certificationsSection": {
+    "kicker": "My credentials",
+    "title": "Certifications",
+    "intro": "Certified training and verifiable accomplishments.",
+
+    "groups": {
+      "honoris": "Certified soft skills",
+      "coursera": "Technical training"
+    },
+
+    "providers": {
+      "coursera": "Coursera",
+      "honoris": "Honoris"
+    },
+
+    "ui": {
+      "verify": "Verify",
+      "verifyAria": "Opens the certificate in a new tab",
+      "blockchainVerified": "Blockchain-verified certificate",
+      "blockchainShort": "Blockchain",
+      "verifiedTitle": "Official verifiable certificate",
+      "verifiedShort": "Official",
+      "courseCount_one": "{{count}} course",
+      "courseCount_other": "{{count}} courses"
+    },
+
+    "items": [
+      {
+        "id": "honoris-personal",
+        "title": "Personal skills",
+        "provider": "honoris",
+        "partner": "Honoris United Universities",
+        "url": "https://certificate.bcdiploma.com/check/442E17DA72803366E0F6BF0A6467EA5153284EB7D266E070ACB9E6C1600554DEd0puQXBFUnZaVDBQNmt4aC9nVkNxT2VkQWFBbDBaaXQ1L25CZU5xb1JQUFZvV1Bn"
+      },
+      {
+        "id": "honoris-entrepreneurial",
+        "title": "Entrepreneurial skills",
+        "provider": "honoris",
+        "partner": "Honoris United Universities",
+        "url": "https://certificate.bcdiploma.com/check/52E87C735CCD2C3751F64CBC5158485558D17C273912C1615DFB54E613FD708BTkpURFQybHRMWk1pNzJUYnZ6VEtlR0R3dUdYb3JETUlJTnRhVVZnbUMwRG4vTzQ3"
+      },
+      {
+        "id": "honoris-social",
+        "title": "Social skills",
+        "provider": "honoris",
+        "partner": "Honoris United Universities",
+        "url": "https://certificate.bcdiploma.com/check/0B239A00D6BAD461CCE042E147577C0CB1BD3EFA651D8F0C5FD286819C6215A7UzhkMXNKVm5TV0JGZThoZUJNeGl2SWRQUWJHVnpQSnM1c1JYbUtDdTFBemdwbjZz"
+      },
+      {
+        "id": "android-app-dev",
+        "title": "Android App Development",
+        "provider": "coursera",
+        "year": "2023",
+        "courseCount": 5,
+        "topics": ["Android", "Java", "Kotlin", "Mobile UI/UX"],
+        "url": "https://www.coursera.org/account/accomplishments/specialization/certificate/48EARD6H7KTV"
+      },
+      {
+        "id": "devops-cloud-agile",
+        "title": "DevOps, Cloud, and Agile Foundations",
+        "provider": "coursera",
+        "year": "2023",
+        "courseCount": 3,
+        "topics": ["DevOps", "Cloud", "Agile", "CI/CD"],
+        "url": "https://www.coursera.org/account/accomplishments/specialization/certificate/TV4XQMXYNKBY"
+      },
+      {
+        "id": "fullstack-react",
+        "title": "Full-Stack Web Development with React",
+        "provider": "coursera",
+        "year": "2023",
+        "courseCount": 3,
+        "topics": ["React", "Node.js", "MongoDB", "Bootstrap"],
+        "url": "https://www.coursera.org/account/accomplishments/specialization/certificate/GNBQLQ4N8WMX"
+      },
+      {
+        "id": "python-functions",
+        "title": "Python Functions, Files, and Dictionaries",
+        "provider": "coursera",
+        "year": "2022",
+        "topics": ["Python", "Algorithms", "Data structures"],
+        "url": "https://www.coursera.org/account/accomplishments/certificate/ATCNVSVNLN3X"
+      },
+      {
+        "id": "python-data-collection",
+        "title": "Data Collection and Processing with Python",
+        "provider": "coursera",
+        "year": "2022",
+        "topics": ["Python", "APIs", "JSON", "Web scraping"],
+        "url": "https://www.coursera.org/account/accomplishments/certificate/LBNSUS3942J4"
+      },
+      {
+        "id": "java-microservices",
+        "title": "Building Scalable Java Microservices - Spring Boot & Spring Cloud",
+        "provider": "coursera",
+        "year": "2024",
+        "topics": ["Java", "Spring Boot", "Spring Cloud", "Microservices"],
+        "url": "https://www.coursera.org/account/accomplishments/certificate/J936WBP7DYZV"
+      }
+    ]
+  },
+  "contactSection": {
+    "kicker": "Let's talk",
+    "title": "Let's work together",
+    "intro": "A question, an opportunity, or just want to chat? Feel free to reach out.",
+    "formSubtitle": "Fill out the form and I'll get back to you quickly.",
+
+    "availability": "Open to opportunities",
+
+    "email": "bakarouhajar1@gmail.com",
+    "emailLabel": "Email",
+    "socialsLabel": "Networks",
+
+    "directContactTitle": "Direct contact",
+    "directContactDescription": "You can reach out directly via email or through my professional networks.",
+
+    "formTitle": "Send a message",
+    "defaultSubject": "Message from portfolio",
+
+    "fields": {
+      "name": "Name",
+      "email": "Email",
+      "subject": "Subject",
+      "message": "Message"
+    },
+
+    "placeholders": {
+      "name": "Your name",
+      "email": "your.email@example.com",
+      "subject": "Subject of your message (optional)",
+      "message": "Describe your request, I'll reply soon..."
+    },
+
+    "ui": {
+      "send": "Send message",
+      "sending": "Sending...",
+      "copy": "Copy",
+      "copied": "Copied!",
+      "copyEmail": "Copy email address",
+      "optional": "(optional)"
+    },
+
+    "errors": {
+      "nameRequired": "Name is required",
+      "nameTooShort": "Name must be at least 2 characters",
+      "nameTooLong": "Name is too long",
+      "emailRequired": "Email is required",
+      "emailInvalid": "Invalid email format",
+      "messageRequired": "Message is required",
+      "messageTooShort": "Message must be at least 10 characters",
+      "messageTooLong": "Message is too long"
+    },
+
+    "feedback": {
+      "successTitle": "Message sent!",
+      "successText": "Thanks for your message. I'll reply as soon as possible.",
+      "errorTitle": "An error occurred",
+      "errorText": "Message couldn't be sent. Try again or contact me directly by email."
+    }
+  },
+  "footer": {
+    "location": "Antibes, France",
+    "backToTop": "Back to top of page",
+    "socialsAriaLabel": "Social networks"
+  }
+}

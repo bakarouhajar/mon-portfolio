@@ -1,0 +1,695 @@
+{
+  "loading": "Chargement...",
+  "home": "Accueil",
+  "themeSystem": "Auto",
+  "skipToContent": "Aller au contenu principal",
+  "availability": "Disponible pour des opportunités",
+  "location": "Antibes, France",
+  "contactMe": "Me contacter",
+  "name": "Hajar BAKAROU",
+  "title": "Ingénieure logicielle",
+  "subtitle": "MIAGE . IA  . Numérique responsable",
+  "intro": "Bonjour, je suis",
+  "description": "Ingénieure en informatique spécialisée MIAGE, je combine une maîtrise du cycle de vie logiciel de la conception à la mise en production, avec une double spécialisation en Intelligence Artificielle et aux enjeux du numérique responsable. Je cherche à mettre mes compétences au service de projets à fort impact positif.",
+  "themeLightShort": "Clair",
+  "themeDarkShort": "Sombre",
+  "about": "À propos",
+  "projects": "Projets",
+  "skills": "Compétences",
+  "contact": "Contact",
+  "experience": "Expériences",
+  "certifications": "Certifications",
+  "phoneLabel": "Téléphone",
+  "emailLabel": "Email",
+  "linkedinLabel": "LinkedIn",
+  "githubLabel": "GitHub",
+  "locationLabel": "Localisation",
+  "education": {
+    "kicker": "Formation",
+    "title": "Mon parcours",
+    "intro": "Un cursus construit progressivement autour de l'ingénierie logicielle, de l'intelligence artificielle et des enjeux environnementaux du numérique.",
+    "items": [
+      {
+        "period": "2024 - 2025",
+        "title": "Master en Numérique Responsable (NumRes)",
+        "school": "Université Côte d'Azur",
+        "description": "Éco-conception logicielle et Green IT.\nGouvernance numérique, conformité RGPD et RSE.\nÉvaluation de l'empreinte environnementale des SI.",
+        "image": "/images/unica.jpg"
+      },
+      {
+        "period": "2023 - 2024",
+        "title": "Master en Intelligence Artificielle Appliquée (Double diplomation)",
+        "school": "Université Côte d'Azur",
+        "description": "Machine Learning et Deep Learning.\nTraitement automatique du langage (NLP).\nData Mining et analyse de données.",
+        "image": "/images/unica.jpg"
+      },
+      {
+        "period": "2021 - 2024",
+        "title": "Diplôme d'ingénieur d'état en Informatique et Réseaux, option MIAGE",
+        "school": "École Marocaine des Sciences de l'Ingénieur (EMSI), Marrakech",
+        "description": "Conception et développement logiciel full-stack.\nBases de données et systèmes distribués.\nGestion de projet et méthodes agiles.",
+        "image": "/images/emsi.png"
+      },
+      {
+        "period": "2019 - 2021",
+        "title": "Diplôme de technicienne spécialisée en Réseaux Informatiques",
+        "school": "Institut Spécialisé de Gestion et d'Informatique (ISGI), Marrakech",
+        "description": "Administration et configuration de réseaux (LAN, WAN, VPN).\nSécurité des systèmes et protocoles réseau.\nInitiation à la programmation (algorithmique et langage C), point de départ de ma passion pour l'ingénierie logicielle.",
+        "image": "/images/isgi.png"
+      },
+      {
+        "period": "2018 - 2019",
+        "title": "Certification B1 en langue allemande",
+        "school": "Centre de langue allemande SCHILLER, Marrakech",
+        "description": "Cours en allemand intermédiaire (niveau B1).",
+        "image": "/images/schiller.png"
+      },
+      {
+        "period": "2015 - 2018",
+        "title": "Baccalauréat International - Sciences Mathématiques A",
+        "school": "Lycée Zerktouni, Marrakech",
+        "image": "/images/zerktouni.png"
+      }
+    ]
+  },
+  "experienceSection": {
+    "kicker": "Expériences",
+    "title": "Mon parcours professionnel",
+    "intro": "Des expériences variées, de la recherche en IA à la mise en production de logiciels métier, qui m'ont appris à être à la fois rigoureuse sur le plan technique et adaptable dans des contextes très différents.",
+    "helper": "Cliquez sur une expérience de la timeline pour explorer les détails.",
+    "timelineAriaLabel": "Expériences professionnelles",
+    "overviewLabel": "Vue d’ensemble",
+    "close": "Fermer",
+    "badges": {
+      "active": "Actif",
+      "inactive": "Cliquer"
+    },
+    "items": [
+      {
+        "period": "Mai 2024 - Septembre 2025",
+        "role": "Ingénieure en IA (stages)",
+        "company": "I3S",
+        "location": "Sophia Antipolis, France",
+        "description": "Expérience structurée en trois phases, au sein du laboratoire I3S, j'ai contribué au projet KIDOS, dont l'objectif est la détection automatique du cyberharcèlement dans des conversations multi-participants. Le projet s'articule autour de trois tâches complémentaires : détection d'abus (ABD), analyse des comportements (BBA) et identification des rôles (BPI).\n\n▸ Phase 1 (mai - oct 2024) : Prétraitement du corpus et génération d’embeddings textuels avec CamemBERT, FlauBERT, mBERT, GPT-4 et Gemini. Mise en place de premiers modèles de détection basés uniquement sur des features textuelles.\n\n▸ Phase 2 (nov 2024 - mars 2025) :  développement d'approches multimodales combinant représentations textuelles et graphes conversationnels, dans le cadre d'une bourse d'excellence DS4H.\n\n▸ Phase 3 (avr - sept 2025) : Conception et évaluation de stratégies de fusion (Early, Late, Hybrid) intégrant des features textuelles et structurelles issues des graphes de conversation.",
+        "stack": [
+          "Python",
+          "NLP",
+          "Transformers",
+          "CamemBERT",
+          "mBERT",
+          "GPT-4",
+          "Gemini",
+          "Graph Neural Networks",
+          "scikit-learn",
+          "Pandas",
+          "NumPy"
+        ],
+        "logo": "/images/i3s.png"
+      },
+      {
+        "period": "Juillet - Septembre 2023 ",
+        "role": "Ingénieure logiciel (stage)",
+        "company": "Norsys Afrique",
+        "location": "Marrakech, Maroc",
+        "description": "Conception et développement d’une marketplace multi-vendeurs pour les produits physiques et virtuels basée sur Magento 2, couvrant trois profils utilisateurs : Client, Vendeur et Administrateur.\n\n▸ Participation à l’ensemble du cycle de développement : analyse des besoins, modélisation (UML), implémentation et mise en production d’un MVP livré en 5 sprints.\n\n▸ Développement des fonctionnalités e-commerce clés : gestion des comptes utilisateurs, catalogue produits, panier, commandes, paiement en ligne et téléchargement sécurisé de produits virtuels.\n\n▸ Mise en place d’une architecture modulaire Magento 2 (MVVM) avec application des bonnes pratiques de développement.\n\n▸ Travail en méthodologie Agile Scrum : planification des sprints, daily meetings, sprint reviews et suivi via ClickUp.\n\n▸ Gestion des anomalies, tests et traçabilité tout au long du projet dans une logique d’amélioration continue.",
+        "stack": [
+          "Magento 2",
+          "PHP",
+          "JavaScript",
+          "HTML",
+          "CSS",
+          "MySQL",
+          "Docker",
+          "GitLab",
+          "ClickUp",
+          "Agile Scrum",
+          "UML"
+        ],
+        "logo": "/images/norsys.png"
+      },
+      {
+        "period": "Juillet - Septembre 2022 ",
+        "role": "Ingénieure logiciel (stage)",
+        "company": "Staport",
+        "location": "Marrakech, Maroc",
+        "description": "Conception et développement en autonomie d’une application web pour la gestion des cartes SIM et des affectations des employés sur les chantiers, dans un secteur BTP à forte rotation du personnel.\n\n▸ Analyse du besoin : suivi des cartes SIM attribuées aux employés et gestion des changements fréquents (départs, arrivées, réaffectations entre chantiers).\n\n▸ Conception de l’application avec UML pour modéliser la gestion des employés, des chantiers et des cartes SIM.\n\n▸ Développement d’un système permettant de visualiser, pour chaque chantier, les employés présents (conducteur, chef de chantier, équipe, etc.) ainsi que les cartes SIM et informations de contact associées.\n\n▸ Implémentation de fonctionnalités clés : ajout, modification et recherche d’employés, affectation et réaffectation des cartes SIM, gestion des chantiers et visualisation sous forme de trombinoscope interactif.\n\n▸ Mise en place d’un système d’authentification et de gestion des droits d’accès aux informations sensibles (numéros de téléphone, contacts).\n\n▸ Développement d’interfaces dynamiques avec AJAX et gestion des validations (formats, champs obligatoires, erreurs utilisateur).\n\n▸ Réalisation du projet en autonomie avec adaptation aux contraintes métier du secteur BTP.",
+        "stack": [
+          "Java",
+          "Spring",
+          "JavaScript",
+          "AJAX",
+          "HTML",
+          "CSS",
+          "Bootstrap",
+          "MySQL",
+          "GitHub",
+          "UML"
+        ],
+        "logo": "/images/staport.png"
+      }
+    ]
+  },
+  "projectsSection": {
+    "kicker": "Mes réalisations",
+    "title": "Projets",
+    "intro": "Une sélection de projets académiques et personnels.",
+    "filters": {
+      "all": "Tous",
+      "web": "Web",
+      "mobile": "Mobile",
+      "data": "Data / IA",
+      "academic": "Académique",
+      "ai": "AI"
+    },
+    "ui": {
+      "viewDetails": "Voir les détails",
+      "close": "Fermer",
+      "context": "Contexte",
+      "challenges": "Défis",
+      "solutions": "Solutions",
+      "stack": "Stack technique",
+      "year": "Année",
+      "role": "Rôle",
+      "private": "Privé",
+      "noProjectsFound": "Aucun projet dans cette catégorie.",
+      "demo": "Démo",
+      "hasVideo": "Vidéo disponible",
+      "previousMedia": "Média précédent",
+      "nextMedia": "Média suivant",
+      "videoNotSupported": "Votre navigateur ne supporte pas la lecture vidéo."
+    },
+    "items": [
+      {
+        "id": "ibdaa",
+        "title": "IBDAA",
+        "shortDescription": "Plateforme e-commerce multi-vendeurs pour produits physiques et numériques (photos sécurisées).",
+        "category": "web",
+        "featured": true,
+        "year": "2023",
+        "role": "Développeuse Full Stack",
+        "thumbnail": "/images/projects/Ibdaa.png",
+        "media": [
+          {
+            "type": "video",
+            "src": "https://a2syoydohfvhsjsu.public.blob.vercel-storage.com/Ibdaa.mp4",
+            "poster": "/images/projects/Ibdaa.png"
+          }
+        ],
+        "context": "Projet réalisé lors d’un stage chez Norsys Afrique, visant à concevoir et développer une marketplace pour les produits physiques et virtuels basée sur Magento 2, permettant la vente de produits physiques et numériques avec un système multi-vendeurs.",
+        "challenges": [
+          "Conception d’une architecture multi-vendeurs avec gestion des rôles (client, vendeur, admin)",
+          "Sécurisation des produits numériques (images) contre le téléchargement illégal (watermark, restrictions)",
+          "Mise en place d’un système de paiement et de livraison de contenu digital",
+          "Gestion de la complexité de Magento 2 et de son architecture MVVM",
+          "Optimisation de l’expérience utilisateur pour la recherche, filtrage et achat"
+        ],
+        "solutions": [
+          "Implémentation d’une marketplace basée sur Magento 2 avec architecture modulaire",
+          "Système de protection des images : watermark dynamique + blocage du clic droit",
+          "Automatisation du processus d’achat avec livraison sécurisée via espace utilisateur",
+          "Utilisation de Scrum pour organiser le développement et améliorer la collaboration",
+          "Mise en place d’un système de gestion des rôles et permissions robuste"
+        ],
+        "stack": [
+          "Magento 2",
+          "PHP 8",
+          "MySQL",
+          "Elasticsearch",
+          "Docker",
+          "GitLab",
+          "Ubuntu",
+          "ClickUp (Scrum)"
+        ]
+      },
+      {
+        "id": "fittracker",
+        "title": "FitTracker",
+        "shortDescription": "Application mobile de suivi fitness avec recommandations personnalisées basées sur l’IA.",
+        "category": "mobile",
+        "featured": true,
+        "year": "2024",
+        "role": "Développeuse Mobile (Flutter)",
+        "thumbnail": "/images/projects/FitTracker.png",
+        "media": [
+          {
+            "type": "video",
+            "src": "https://a2syoydohfvhsjsu.public.blob.vercel-storage.com/FitTracker.mp4",
+            "poster": "/images/projects/FitTracker.png"
+          }
+        ],
+        "context": "Projet académique de développement multiplateforme visant à concevoir une application mobile complète de suivi fitness, intégrant des fonctionnalités avancées comme la planification d’entraînements, la nutrition et la détection des émotions par l'IA.",
+        "challenges": [
+          "Conception d’une application mobile complète avec plusieurs modules (exercices, nutrition, planning)",
+          "Implémentation d’un système de recommandation basé sur la détection des émotions",
+          "Gestion des données utilisateur (profil, progression, objectifs)",
+          "Création d’une UX fluide pour navigation entre plusieurs fonctionnalités",
+          "Intégration de contenus dynamiques (vidéos d’exercices, recettes, filtres)"
+        ],
+        "solutions": [
+          "Développement avec Flutter pour une application multiplateforme performante",
+          "Intégration d’un modèle IA (TensorFlow Lite) pour analyser les émotions à partir d’images",
+          "Mise en place d’un système de recommandations d’exercices personnalisés",
+          "Architecture modulaire facilitant la gestion des différentes fonctionnalités",
+          "Utilisation de Figma pour concevoir une interface moderne et intuitive"
+        ],
+        "stack": [
+          "Flutter",
+          "TensorFlow Lite",
+          "Figma",
+          "Dwhise"
+        ]
+      },
+      {
+        "id": "cobuild",
+        "title": "CoBuild",
+        "shortDescription": "Plateforme collaborative pour organiser et suivre des projets de construction et rénovation en temps réel.",
+        "category": "web",
+        "featured": true,
+        "year": "2025",
+        "role": "Développeuse Full Stack et Product Designer",
+        "thumbnail": "/images/projects/CoBuild.png",
+        "media": [
+          {
+            "type": "video",
+            "src": "https://a2syoydohfvhsjsu.public.blob.vercel-storage.com/CoBuild.mp4",
+            "poster": "/images/projects/CoBuild.png"
+          }
+        ],
+        "context": "Projet de création d’entreprise développé dans le cadre du Master MIAGE NumRes, visant à concevoir une plateforme numérique collaborative pour structurer et coordonner des projets de construction et rénovation, notamment dans des contextes solidaires.",
+        "challenges": [
+          "Structurer la collaboration entre plusieurs acteurs (citoyens, professionnels, collectivités)",
+          "Concevoir une plateforme intuitive pour des utilisateurs non techniques",
+          "Gérer la complexité des projets (tâches, délais, rôles, budget)",
+          "Assurer un suivi en temps réel des projets de chantier",
+          "Créer un modèle hybride entre outil professionnel et plateforme solidaire"
+        ],
+        "solutions": [
+          "Développement d’une plateforme collaborative avec gestion de projets et tâches.",
+          "Implémentation d’un système de rôles (bénévoles, professionnels, porteurs de projet)",
+          "Création d’un tableau de bord pour le suivi d’avancement et des activités",
+          "Intégration d’un moteur de recherche de profils basé sur compétences et localisation",
+          "Conception UX orientée accessibilité pour faciliter l’adoption par tous les utilisateurs"
+        ],
+        "stack": [
+          "React.js",
+          "Spring Boot",
+          "JWT Authentication",
+          "MongoDB",
+          "REST API"
+        ]
+      },
+      {
+        "id": "sochub",
+        "title": "SocHub",
+        "shortDescription": "Application mobile permettant de découvrir, gérer et créer des activités avec filtrage dynamique.",
+        "category": "mobile",
+        "featured": true,
+        "year": "2024",
+        "role": "Développeuse Mobile",
+        "thumbnail": "/images/projects/SocHub.png",
+        "media": [
+          {
+            "type": "video",
+            "src": "https://a2syoydohfvhsjsu.public.blob.vercel-storage.com/SocHub.mp4",
+            "poster": "/images/projects/SocHub.png"
+          }
+        ],
+        "context": "Projet académique de développement mobile visant à concevoir une application permettant aux utilisateurs de consulter, filtrer et créer des activités en temps réel avec une gestion dynamique des données.",
+        "challenges": [
+          "Implémentation d’un système d’authentification sécurisé avec gestion des erreurs",
+          "Affichage dynamique d’une liste d’activités depuis une base de données",
+          "Mise en place d’un système de filtrage par catégories en temps réel",
+          "Conception d’une navigation fluide avec BottomNavigationBar",
+          "Gestion des formulaires pour l’ajout d’activités avec validation des données"
+        ],
+        "solutions": [
+          "Développement d’une interface mobile intuitive avec Flutter",
+          "Connexion à une base de données pour récupérer et afficher les activités dynamiquement",
+          "Implémentation d’un système de filtrage via TabBar pour améliorer l’expérience utilisateur",
+          "Création d’un formulaire structuré pour l’ajout d’activités avec validation des champs",
+          "Gestion des favoris et interaction utilisateur (ajout/suppression)"
+        ],
+        "stack": [
+          "Flutter",
+          "Dart",
+          "Firebase / Backend API",
+          "Figma"
+        ]
+      },
+      {
+        "id": "matchmate",
+        "title": "MatchMate",
+        "shortDescription": "Application de géolocalisation et réservation de terrains de football en temps réel.",
+        "category": "web",
+        "featured": true,
+        "year": "2023",
+        "role": "Développeuse Full Stack",
+        "thumbnail": "/images/projects/MatchMate.png",
+        "media": [
+          {
+            "type": "video",
+            "src": "https://a2syoydohfvhsjsu.public.blob.vercel-storage.com/MatchMate.mp4",
+            "poster": "/images/projects/MatchMate.png"
+          }
+        ],
+        "context": "Projet académique visant à développer une plateforme permettant de localiser facilement des terrains de football disponibles et de gérer les réservations en ligne, répondant à un besoin réel de digitalisation du secteur. ",
+        "challenges": [
+          "Implémentation d’un système de géolocalisation pour afficher les terrains proches",
+          "Gestion des réservations avec contraintes de disponibilité (dates, horaires)",
+          "Conception d’une base de données relationnelle complexe (utilisateurs, terrains, réservations)",
+          "Sécurisation des accès avec authentification utilisateur",
+          "Coordination entre frontend web et mobile"
+        ],
+        "solutions": [
+          "Développement d’une application full stack avec React (web) et Flutter (mobile)",
+          "Création d’API REST avec Spring Boot pour gérer les opérations CRUD",
+          "Utilisation de JPA pour modéliser les relations entre entités (User, Terrain, Reservation)",
+          "Implémentation d’un système d’authentification avec Spring Security",
+          "Interface utilisateur intuitive pour faciliter la recherche et réservation"
+        ],
+        "stack": [
+          "React.js",
+          "Flutter",
+          "Spring Boot",
+          "Spring Security",
+          "JPA / Hibernate",
+          "MySQL",
+          "Bootstrap"
+        ]
+      },
+      {
+        "id": "emotionai",
+        "title": "EmotionAI",
+        "shortDescription": "Application intelligente de détection des émotions basée sur un modèle CNN et intégrée en mobile.",
+        "category": "ai",
+        "featured": true,
+        "year": "2024",
+        "role": "Développeuse AI & Mobile",
+        "thumbnail": "/images/projects/EmotionAi.png",
+        "media": [
+          {
+            "type": "video",
+            "src": "https://a2syoydohfvhsjsu.public.blob.vercel-storage.com/EmotionAi.mp4",
+            "poster": "/images/projects/EmotionAi.png"
+          }
+        ],
+        "context": "Projet académique visant à développer une application de reconnaissance faciale capable de détecter et interpréter les émotions humaines à partir d’images, en combinant Deep Learning et développement mobile. ",
+        "challenges": [
+          "Construire un modèle de Deep Learning capable de classifier les émotions avec précision",
+          "Gérer la variabilité des expressions faciales et des conditions d’éclairage",
+          "Optimiser les performances du modèle pour une utilisation mobile",
+          "Intégrer le modèle entraîné dans une application Flutter",
+          "Garantir une expérience utilisateur fluide malgré le traitement IA"
+        ],
+        "solutions": [
+          "Développement d’un modèle CNN avec TensorFlow/Keras pour la classification des émotions",
+          "Prétraitement des images (48x48 grayscale, normalisation, data splitting)",
+          "Entraînement et évaluation du modèle avec métriques de performance (accuracy, confusion matrix)",
+          "Conversion du modèle en TensorFlow Lite pour intégration mobile",
+          "Création d’une application Flutter permettant l’inférence en temps réel"
+        ],
+        "stack": [
+          "Python",
+          "TensorFlow",
+          "Keras",
+          "NumPy",
+          "Matplotlib",
+          "Flutter",
+          "Firebase",
+          "TensorFlow Lite"
+        ]
+      }
+    ]
+  },
+  "skillsSection": {
+  "kicker": "Ce que je maîtrise",
+  "title": "Compétences",
+  "intro": "Un aperçu des technologies, outils et méthodes que j'utilise.",
+  "softSkillsTitle": "Savoir-être",
+
+  "ui": {
+    "showMore": "Voir plus",
+    "showLess": "Voir moins"
+  },
+
+  "categories": {
+    "languages": "Langages",
+    "webFrameworks": "Web & Frameworks",
+    "mobile": "Mobile",
+    "databases": "Bases de données",
+    "devops": "DevOps & CI/CD",
+    "ai": "IA / Machine Learning",
+    "tools": "Outils & Méthodes"
+  },
+
+  "hardSkills": {
+    "languages": [
+      { "name": "Java", "icon": "java" },
+      { "name": "Python", "icon": "python" },
+      { "name": "JavaScript", "icon": "javascript" },
+      { "name": "PHP", "icon": "php" },
+      { "name": "C#", "icon": "csharp" },
+      { "name": "C", "icon": "c" }
+    ],
+    "webFrameworks": [
+      { "name": "React", "icon": "react" },
+      { "name": "Spring Boot", "icon": "spring" },
+      { "name": "Django", "icon": "django" },
+      { "name": "Symfony", "icon": "symfony" },
+      { "name": "Angular", "icon": "angular" },
+      { "name": "Magento", "icon": "magento" }
+    ],
+    "mobile": [
+      { "name": "Flutter", "icon": "flutter" },
+      { "name": "Kotlin", "icon": "kotlin" },
+      { "name": "Gradle", "icon": "gradle" }
+    ],
+    "databases": [
+      { "name": "MySQL", "icon": "mysql" },
+      { "name": "MongoDB", "icon": "mongodb" },
+      { "name": "Firebase", "icon": "firebase" },
+      { "name": "Oracle", "icon": "oracle" }
+    ],
+    "devops": [
+      { "name": "Docker", "icon": "docker" },
+      { "name": "Git", "icon": "git" },
+      { "name": "GitHub", "icon": "github" },
+      { "name": "Jenkins", "icon": "jenkins" },
+      { "name": "Kubernetes", "icon": "kubernetes" },
+      { "name": "Selenium", "icon": "selenium" },
+      { "name": "GitLab", "icon": "gitlab" }
+    ],
+    "ai": [
+      { "name": "TensorFlow", "icon": "tensorflow" },
+      { "name": "PyTorch", "icon": "pytorch" },
+      { "name": "scikit-learn", "icon": "scikit" },
+      { "name": "HuggingFace", "icon": "huggingface" },
+      { "name": "NLP" },
+      { "name": "spaCy" }
+    ],
+    "tools": [
+      { "name": "Agile", "icon": "agile" },
+      { "name": "Scrum", "icon": "scrum" },
+      { "name": "Kanban", "icon": "kanban" },
+      { "name": "Jira", "icon": "jira" },
+      { "name": "Trello", "icon": "trello" },
+      { "name": "ClickUp", "icon": "clickup" },
+      { "name": "UML", "icon": "uml" },
+      { "name": "Merise", "icon": "merise" }
+    ]
+  },
+
+  "softSkills": [
+    {
+      "key": "teamwork",
+      "title": "Travail d'équipe",
+      "description": "Collaboration et écoute active dans des équipes pluridisciplinaires."
+    },
+    {
+      "key": "initiative",
+      "title": "Esprit d'initiative",
+      "description": "Force de proposition pour faire avancer les projets et anticiper les besoins."
+    },
+    {
+      "key": "adaptability",
+      "title": "Adaptabilité",
+      "description": "Apprentissage rapide et capacité à m'ajuster aux nouvelles technologies."
+    },
+    {
+      "key": "rigor",
+      "title": "Rigueur",
+      "description": "Attention aux détails, qualité du code et respect des bonnes pratiques."
+    }
+  ],
+
+  "other": {
+    "label": "Création de contenu visuel",
+    "description": "Compétences complémentaires en montage vidéo et photo."
+  }
+},
+"certificationsSection": {
+  "kicker": "Mes validations",
+  "title": "Certifications",
+  "intro": "Formations certifiantes et accomplissements vérifiables.",
+
+  "groups": {
+    "honoris": "Compétences certifiées",
+    "coursera": "Formations techniques"
+  },
+
+  "providers": {
+    "coursera": "Coursera",
+    "honoris": "Honoris"
+  },
+
+  "ui": {
+    "verify": "Vérifier",
+    "verifyAria": "Ouvre le certificat dans un nouvel onglet",
+    "blockchainVerified": "Certificat vérifié sur la blockchain",
+    "blockchainShort": "Blockchain",
+    "verifiedTitle": "Certificat officiel vérifiable",
+    "verifiedShort": "Officiel",
+    "courseCount_one": "{{count}} cours",
+    "courseCount_other": "{{count}} cours"
+  },
+
+  "items": [
+    {
+      "id": "honoris-personal",
+      "title": "Compétences personnelles",
+      "provider": "honoris",
+      "partner": "Honoris United Universities",
+      "url": "https://certificate.bcdiploma.com/check/442E17DA72803366E0F6BF0A6467EA5153284EB7D266E070ACB9E6C1600554DEd0puQXBFUnZaVDBQNmt4aC9nVkNxT2VkQWFBbDBaaXQ1L25CZU5xb1JQUFZvV1Bn"
+    },
+    {
+      "id": "honoris-entrepreneurial",
+      "title": "Compétences entrepreneuriales",
+      "provider": "honoris",
+      "partner": "Honoris United Universities",
+      "url": "https://certificate.bcdiploma.com/check/52E87C735CCD2C3751F64CBC5158485558D17C273912C1615DFB54E613FD708BTkpURFQybHRMWk1pNzJUYnZ6VEtlR0R3dUdYb3JETUlJTnRhVVZnbUMwRG4vTzQ3"
+    },
+    {
+      "id": "honoris-social",
+      "title": "Compétences sociales",
+      "provider": "honoris",
+      "partner": "Honoris United Universities",
+      "url": "https://certificate.bcdiploma.com/check/0B239A00D6BAD461CCE042E147577C0CB1BD3EFA651D8F0C5FD286819C6215A7UzhkMXNKVm5TV0JGZThoZUJNeGl2SWRQUWJHVnpQSnM1c1JYbUtDdTFBemdwbjZz"
+    },
+    {
+      "id": "android-app-dev",
+      "title": "Android App Development",
+      "provider": "coursera",
+      "year": "2023",
+      "courseCount": 5,
+      "topics": ["Android", "Java", "Kotlin", "UI/UX Mobile"],
+      "url": "https://www.coursera.org/account/accomplishments/specialization/certificate/48EARD6H7KTV"
+    },
+    {
+      "id": "devops-cloud-agile",
+      "title": "DevOps, Cloud, and Agile Foundations",
+      "provider": "coursera",
+      "year": "2023",
+      "courseCount": 3,
+      "topics": ["DevOps", "Cloud", "Agile", "CI/CD"],
+      "url": "https://www.coursera.org/account/accomplishments/specialization/certificate/TV4XQMXYNKBY"
+    },
+    {
+      "id": "fullstack-react",
+      "title": "Full-Stack Web Development with React",
+      "provider": "coursera",
+      "year": "2023",
+      "courseCount": 3,
+      "topics": ["React", "Node.js", "MongoDB", "Bootstrap"],
+      "url": "https://www.coursera.org/account/accomplishments/specialization/certificate/GNBQLQ4N8WMX"
+    },
+    {
+      "id": "python-functions",
+      "title": "Python Functions, Files, and Dictionaries",
+      "provider": "coursera",
+      "year": "2022",
+      "topics": ["Python", "Algorithmique", "Structures"],
+      "url": "https://www.coursera.org/account/accomplishments/certificate/ATCNVSVNLN3X"
+    },
+    {
+      "id": "python-data-collection",
+      "title": "Data Collection and Processing with Python",
+      "provider": "coursera",
+      "year": "2022",
+      "topics": ["Python", "APIs", "JSON", "Web scraping"],
+      "url": "https://www.coursera.org/account/accomplishments/certificate/LBNSUS3942J4"
+    },
+    {
+      "id": "java-microservices",
+      "title": "Building Scalable Java Microservices - Spring Boot & Spring Cloud",
+      "provider": "coursera",
+      "year": "2024",
+      "topics": ["Java", "Spring Boot", "Spring Cloud", "Microservices"],
+      "url": "https://www.coursera.org/account/accomplishments/certificate/J936WBP7DYZV"
+    }
+  ]
+},
+"contactSection": {
+  "kicker": "Discutons",
+  "title": "Travaillons ensemble",
+  "intro": "Une question, une opportunité ou simplement envie d'échanger ? N'hésitez pas à me contacter.",
+  "formSubtitle": "Remplissez le formulaire et je reviens vers vous rapidement.",
+
+  "availability": "Ouverte aux opportunités",
+
+  "email": "bakarouhajar1@gmail.com",
+  "emailLabel": "Email",
+  "socialsLabel": "Réseaux",
+
+  "directContactTitle": "Contact direct",
+  "directContactDescription": "Vous pouvez me joindre directement par email ou via mes réseaux professionnels.",
+
+  "formTitle": "Envoyer un message",
+  "defaultSubject": "Message depuis le portfolio",
+
+  "fields": {
+    "name": "Nom",
+    "email": "Email",
+    "subject": "Sujet",
+    "message": "Message"
+  },
+
+  "placeholders": {
+    "name": "Votre nom",
+    "email": "votre.email@exemple.com",
+    "subject": "Sujet de votre message (optionnel)",
+    "message": "Décrivez votre demande, je vous répondrai rapidement..."
+  },
+
+  "ui": {
+    "send": "Envoyer le message",
+    "sending": "Envoi en cours...",
+    "copy": "Copier",
+    "copied": "Copié !",
+    "copyEmail": "Copier l'adresse email",
+    "optional": "(optionnel)"
+  },
+
+  "errors": {
+    "nameRequired": "Le nom est requis",
+    "nameTooShort": "Le nom doit contenir au moins 2 caractères",
+    "nameTooLong": "Le nom est trop long",
+    "emailRequired": "L'email est requis",
+    "emailInvalid": "Format d'email invalide",
+    "messageRequired": "Le message est requis",
+    "messageTooShort": "Le message doit contenir au moins 10 caractères",
+    "messageTooLong": "Le message est trop long"
+  },
+
+  "feedback": {
+    "successTitle": "Message envoyé !",
+    "successText": "Merci pour votre message. Je vous répondrai dans les plus brefs délais.",
+    "errorTitle": "Une erreur est survenue",
+    "errorText": "Le message n'a pas pu être envoyé. Réessayez ou contactez-moi directement par email."
+  }
+},
+"footer": {
+  "location": "Antibes, France",
+  "backToTop": "Retour en haut de la page",
+  "socialsAriaLabel": "Réseaux sociaux"
+}
+}

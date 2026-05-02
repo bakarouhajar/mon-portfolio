@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/png" href="/logo.png" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>mon-portfolio</title>
+
+  <!-- Couleur de la barre du navigateur sur mobile (suit le thème) -->
+  <meta name="theme-color" content="#fffcf6" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#081c15" media="(prefers-color-scheme: dark)" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!--
+    SCRIPT ANTI-FLASH DE THÈME
+    ============================
+    Ce script s'exécute AVANT le render de React.
+    Il lit le mode sauvegardé (system/light/dark) et applique la classe
+    correspondante sur <body> immédiatement → pas de flash visible.
+
+    IMPORTANT :
+    - Reste synchrone (pas de async/defer) et placé avant le bundle React.
+    - Utilise classList.add() au lieu de className : on ne risque pas
+      d'écraser d'autres classes que React/CSS pourraient ajouter.
+    - Ajoute aussi une classe "no-transition" pendant le 1er paint pour
+      empêcher l'animation indésirable au chargement (le body a une
+      transition background-color qui se déclencherait sinon).
+  -->
+  <script>
+    (function () {
+      try {
+        var stored = localStorage.getItem("themeMode");
+        var mode = (stored === "light" || stored === "dark" || stored === "system")
+          ? stored
+          : "system";
+
+        var theme;
+        if (mode === "system") {
+          theme = window.matchMedia("(prefers-color-scheme: dark)").matches
+            ? "dark"
+            : "light";
+        } else {
+          theme = mode;
+        }
+
+        // 1. On set data-theme sur <html> tout de suite
+        // → le <style> inline ci-dessous applique le bon background dès la 1ère peinture
+        document.documentElement.dataset.theme = theme;
+
+        // 2. On applique le thème sur <body> dès qu'il est disponible,
+        //    SANS utiliser className (qui écraserait d'autres classes).
+        var applyToBody = function () {
+          if (!document.body) return;
+          // Ajoute "no-transition" pour bloquer la transition CSS au 1er paint
+          document.body.classList.add("no-transition");
+          document.body.classList.add(theme);
+
+          // Une fois le 1er paint terminé, on retire "no-transition"
+          // pour réactiver les transitions normales (switch dark/light, etc.)
+          window.requestAnimationFrame(function () {
+            window.requestAnimationFrame(function () {
+              document.body.classList.remove("no-transition");
+            });
+          });
+        };
+
+        if (document.body) {
+          applyToBody();
+        } else {
+          document.addEventListener("DOMContentLoaded", applyToBody);
+        }
+      } catch (e) {
+        // En cas d'erreur (localStorage désactivé, etc.) on laisse React gérer
+        console.warn("Theme pre-load failed:", e);
+      }
+    })();
+  </script>
+
+  <!--
+    FOUC BACKGROUND
+    ============================
+    Background sur <html> appliqué dès la 1ère peinture du navigateur,
+    avant même le chargement du CSS principal.
+  -->
+  <style>
+    html[data-theme="dark"] { background-color: #081c15; }
+    html[data-theme="light"] { background-color: #fffcf6; }
+    /* Fallback si le script échoue : on suit le système */
+    @media (prefers-color-scheme: dark) {
+      html:not([data-theme]) { background-color: #081c15; }
+    }
+    @media (prefers-color-scheme: light) {
+      html:not([data-theme]) { background-color: #fffcf6; }
+    }
+  </style>
+</head>
+
+<body>
+  <div id="root"></div>
+  <script type="module" src="/src/main.jsx"></script>
+</body>
+
+</html>

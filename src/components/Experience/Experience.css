@@ -1,0 +1,1090 @@
+/* ============================================
+   VARIABLES — Palette de l'Experience
+   ============================================ */
+
+body.light {
+  --exp-track: rgba(111, 139, 118, 0.18);
+  --exp-track-progress: rgba(111, 139, 118, 0.55);
+  --exp-node-bg: rgba(255, 255, 255, 0.96);
+  --exp-node-core: #6f8b76;
+  --exp-node-pulse: rgba(111, 139, 118, 0.4);
+  --exp-card-bg: rgba(255, 252, 246, 0.72);
+  --exp-card-border: rgba(60, 70, 60, 0.08);
+  --exp-card-bg-active: rgba(255, 252, 246, 0.86);
+  --exp-card-border-active: rgba(111, 139, 118, 0.3);
+  --exp-card-shadow-active: rgba(111, 139, 118, 0.18);
+  --exp-logo-shell-bg: rgba(255, 255, 255, 0.92);
+  --exp-logo-shell-border: rgba(60, 70, 60, 0.08);
+  --exp-panel-bg-from: rgba(255, 255, 255, 0.82);
+  --exp-panel-bg-to: rgba(250, 247, 241, 0.72);
+  --exp-panel-border: rgba(60, 70, 60, 0.08);
+  --exp-panel-glow: rgba(111, 139, 118, 0.16);
+  --exp-intro-bg: rgba(111, 139, 118, 0.08);
+  --exp-intro-border: rgba(111, 139, 118, 0.1);
+  --exp-highlight-bg: rgba(255, 255, 255, 0.58);
+  --exp-highlight-border: rgba(60, 70, 60, 0.07);
+  --exp-highlight-index-bg: rgba(111, 139, 118, 0.12);
+  --exp-highlight-index-text: #3d5142;
+  --exp-tag-bg: rgba(111, 139, 118, 0.1);
+  --exp-tag-text: #314136;
+  --exp-tag-border: rgba(111, 139, 118, 0.12);
+  --exp-focus-ring: rgba(111, 139, 118, 0.45);
+  --exp-badge-active-bg: rgba(111, 139, 118, 0.2);
+  --exp-badge-active-text: #2f3e34;
+  --exp-badge-active-border: rgba(111, 139, 118, 0.35);
+  --exp-badge-inactive-bg: rgba(255, 140, 0, 0.15);
+  --exp-badge-inactive-text: #7a3e00;
+  --exp-badge-inactive-border: rgba(255, 140, 0, 0.35);
+}
+
+body.dark {
+  --exp-track: rgba(183, 228, 199, 0.16);
+  --exp-track-progress: rgba(183, 228, 199, 0.55);
+  --exp-node-bg: rgba(8, 24, 20, 0.98);
+  --exp-node-core: #b7e4c7;
+  --exp-node-pulse: rgba(183, 228, 199, 0.5);
+  --exp-card-bg: rgba(8, 29, 23, 0.78);
+  --exp-card-border: rgba(183, 228, 199, 0.08);
+  --exp-card-bg-active: rgba(8, 29, 23, 0.92);
+  --exp-card-border-active: rgba(183, 228, 199, 0.25);
+  --exp-card-shadow-active: rgba(183, 228, 199, 0.18);
+  --exp-logo-shell-bg: rgba(255, 255, 255, 0.06);
+  --exp-logo-shell-border: rgba(183, 228, 199, 0.08);
+  --exp-panel-bg-from: rgba(8, 25, 20, 0.94);
+  --exp-panel-bg-to: rgba(8, 34, 26, 0.82);
+  --exp-panel-border: rgba(183, 228, 199, 0.1);
+  --exp-panel-glow: rgba(83, 178, 121, 0.18);
+  --exp-intro-bg: rgba(183, 228, 199, 0.05);
+  --exp-intro-border: rgba(183, 228, 199, 0.08);
+  --exp-highlight-bg: rgba(255, 255, 255, 0.035);
+  --exp-highlight-border: rgba(183, 228, 199, 0.07);
+  --exp-highlight-index-bg: rgba(183, 228, 199, 0.08);
+  --exp-highlight-index-text: #d8f3df;
+  --exp-tag-bg: rgba(183, 228, 199, 0.08);
+  --exp-tag-text: #d8f3df;
+  --exp-tag-border: rgba(183, 228, 199, 0.1);
+  --exp-focus-ring: rgba(183, 228, 199, 0.55);
+  --exp-badge-active-bg: rgba(183, 228, 199, 0.2);
+  --exp-badge-active-text: #d8f3df;
+  --exp-badge-active-border: rgba(183, 228, 199, 0.35);
+  --exp-badge-inactive-bg: rgba(255, 183, 77, 0.15);
+  --exp-badge-inactive-text: #ffd8a8;
+  --exp-badge-inactive-border: rgba(255, 183, 77, 0.35);
+}
+
+/* ============================================
+   SECTION
+   ============================================ */
+
+.experience-section {
+  width: 100%;
+}
+
+.experience-header {
+  text-align: center;
+  margin-bottom: 3.25rem;
+}
+
+.experience-helper {
+  margin-top: 0.875rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  opacity: 0.9;
+}
+
+/* ============================================
+   TIMELINE SHELL
+   ============================================ */
+
+.experience-timeline-shell {
+  position: relative;
+  max-width: 76.25rem;
+  margin: 0 auto 2.625rem;
+  padding: 1.625rem 0.625rem 1.125rem;
+}
+
+/* ============================================
+   TRACK — Ligne de fond (gris)
+   ============================================ */
+
+.experience-timeline-track {
+  position: absolute;
+  left: 4.5rem;
+  right: 4.5rem;
+  top: 50%;
+  height: 0.125rem;
+  transform: translateY(-50%);
+  border-radius: 999px;
+  z-index: 0;
+  background: linear-gradient(
+    to right,
+    transparent,
+    var(--exp-track),
+    transparent
+  );
+}
+
+/* ============================================
+   TRACK PROGRESS — Ligne colorée jusqu'au stop actif
+   ============================================ */
+
+.experience-timeline-progress {
+  position: absolute;
+  left: 4.5rem;
+  top: 50%;
+  height: 0.125rem;
+  transform: translateY(-50%);
+  border-radius: 999px;
+  z-index: 0;
+  width: calc((100% - 9rem) * var(--progress, 0%) / 100);
+  background: linear-gradient(
+    to right,
+    var(--exp-track-progress),
+    var(--exp-node-core)
+  );
+  transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ============================================
+   TIMELINE GRID
+   ============================================ */
+
+.experience-timeline {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(min(var(--exp-count, 3), 3), minmax(0, 1fr));
+  gap: 1.125rem;
+  align-items: center;
+}
+
+/* ============================================
+   STOP
+   ============================================ */
+
+.experience-stop {
+  position: relative;
+  border: none;
+  background: transparent;
+  padding: 0;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+}
+
+.experience-stop:focus-visible {
+  outline: 2px solid var(--exp-focus-ring);
+  outline-offset: 0.5rem;
+  border-radius: 1.5rem;
+}
+
+.experience-stop.is-top {
+  padding-bottom: 8.125rem;
+}
+
+.experience-stop.is-bottom {
+  padding-top: 7rem;
+}
+
+/* ============================================
+   NODE — Le point sur la track
+   ============================================ */
+
+.experience-stop-node {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 1.375rem;
+  height: 1.375rem;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--exp-node-bg);
+  box-shadow:
+    0 0 0 0.375rem rgba(255, 255, 255, 0.04),
+    0 0.625rem 1.375rem rgba(0, 0, 0, 0.12);
+  transition: transform 0.28s ease, box-shadow 0.28s ease;
+}
+
+.experience-stop-node-core {
+  width: 0.625rem;
+  height: 0.625rem;
+  border-radius: 50%;
+  background: var(--exp-node-core);
+  transition: transform 0.28s ease;
+  z-index: 2;
+}
+
+.experience-stop:hover .experience-stop-node,
+.experience-stop.is-active .experience-stop-node {
+  transform: translate(-50%, -50%) scale(1.08);
+}
+
+.experience-stop.is-active .experience-stop-node-core {
+  transform: scale(1.16);
+}
+
+/* ============================================
+   PULSE — Halo qui pulse autour du node actif
+   ============================================ */
+
+.experience-stop-node-pulse {
+  position: absolute;
+  inset: -0.4rem;
+  border-radius: 50%;
+  background: var(--exp-node-pulse);
+  z-index: 1;
+  pointer-events: none;
+  animation: nodePulse 2s ease-in-out infinite;
+}
+
+@keyframes nodePulse {
+  0%, 100% {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  50% {
+    opacity: 0.7;
+    transform: scale(1.4);
+  }
+}
+
+/* ============================================
+   STOP CARD
+   ============================================ */
+
+.experience-stop-card {
+  position: relative;
+  width: min(100%, 22.5rem);
+  height: 7.5rem;
+  border-radius: 1.375rem;
+  padding: 0.875rem 1rem;
+  display: grid;
+  grid-template-columns: 3.25rem minmax(0, 1fr);
+  gap: 0.75rem;
+  align-items: center;
+
+  background: var(--exp-card-bg);
+  border: 1px solid var(--exp-card-border);
+  box-shadow: 0 0.625rem 1.25rem rgba(0, 0, 0, 0.06);
+
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+
+  transition:
+    transform 0.28s ease,
+    box-shadow 0.28s ease,
+    border-color 0.28s ease,
+    background-color 0.28s ease;
+}
+
+.experience-stop:hover .experience-stop-card {
+  transform: translateY(-3px);
+}
+
+.experience-stop.is-active .experience-stop-card {
+  background: var(--exp-card-bg-active);
+  border-color: var(--exp-card-border-active);
+  box-shadow: 0 1rem 1.875rem var(--exp-card-shadow-active);
+}
+
+/* ============================================
+   STOP LOGO
+   ============================================ */
+
+.experience-stop-logo-shell {
+  width: 3.25rem;
+  height: 3.25rem;
+  border-radius: 1rem;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background: var(--exp-logo-shell-bg);
+  border: 1px solid var(--exp-logo-shell-border);
+}
+
+.experience-stop-logo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ============================================
+   STOP TEXT
+   ============================================ */
+
+.experience-stop-text {
+  min-width: 0;
+  display: grid;
+  gap: 0.1875rem;
+}
+
+.experience-stop-topline {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.625rem;
+}
+
+.experience-stop-period {
+  font-size: 0.72rem;
+  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  font-style: normal;
+}
+
+.experience-stop-company {
+  font-size: 1.02rem;
+  line-height: 1.12;
+  font-weight: 700;
+  color: var(--text-primary);
+  text-wrap: balance;
+}
+
+.experience-stop-role {
+  font-size: 0.84rem;
+  line-height: 1.35;
+  font-weight: 600;
+  color: var(--text-secondary);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* ============================================
+   STOP BADGE
+   ============================================ */
+
+.experience-stop-badge {
+  flex-shrink: 0;
+  padding: 0.375rem 0.625rem;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  line-height: 1;
+  white-space: nowrap;
+  transition: all 0.25s ease;
+}
+
+.experience-stop-badge.is-active {
+  background: var(--exp-badge-active-bg);
+  color: var(--exp-badge-active-text);
+  border: 1px solid var(--exp-badge-active-border);
+}
+
+.experience-stop-badge.is-inactive {
+  background: var(--exp-badge-inactive-bg);
+  color: var(--exp-badge-inactive-text);
+  border: 1px solid var(--exp-badge-inactive-border);
+}
+
+.experience-stop:hover .experience-stop-badge.is-inactive {
+  transform: scale(1.05);
+}
+
+/* ============================================
+   PANEL DÉTAIL
+   ============================================ */
+
+.experience-detail-panel {
+  max-width: 73.75rem;
+  margin: 0 auto;
+  position: relative;
+  overflow: hidden;
+  border-radius: 2rem;
+  padding: 1.375rem 1.375rem 1.125rem;
+
+  background: linear-gradient(
+    135deg,
+    var(--exp-panel-bg-from),
+    var(--exp-panel-bg-to)
+  );
+  border: 1px solid var(--exp-panel-border);
+  box-shadow:
+    0 1.375rem 2.875rem rgba(0, 0, 0, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.04);
+
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+
+  animation: panelFadeUp 0.42s ease;
+}
+
+@keyframes panelFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(0.875rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.experience-detail-glow {
+  position: absolute;
+  inset: auto -8% -42% auto;
+  width: 21.25rem;
+  height: 21.25rem;
+  border-radius: 50%;
+  pointer-events: none;
+  filter: blur(2.5rem);
+  opacity: 0.32;
+  background: radial-gradient(
+    circle,
+    var(--exp-panel-glow),
+    transparent 68%
+  );
+}
+
+/* ============================================
+   PANEL TOP
+   ============================================ */
+
+.experience-detail-top {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 4.5rem minmax(0, 1fr);
+  gap: 0.875rem;
+  margin-bottom: 1.125rem;
+  align-items: center;
+}
+
+.experience-detail-logo-shell {
+  width: 4.5rem;
+  height: 4.5rem;
+  border-radius: 1.125rem;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--exp-logo-shell-bg);
+  border: 1px solid var(--exp-logo-shell-border);
+  box-shadow: 0 0.625rem 1.5rem rgba(0, 0, 0, 0.08);
+}
+
+.experience-detail-logo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.experience-detail-head {
+  min-width: 0;
+}
+
+.experience-detail-role {
+  margin: 0 0 0.5rem;
+  font-size: 0.82rem;
+  line-height: 1.25;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.experience-detail-company {
+  margin: 0 0 0.375rem;
+  font-size: clamp(1.3rem, 1.7vw, 1.85rem);
+  line-height: 1.08;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--text-primary);
+  text-wrap: balance;
+}
+
+.experience-detail-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  flex-wrap: wrap;
+}
+
+.experience-detail-location,
+.experience-detail-period {
+  font-size: 0.94rem;
+  line-height: 1.5;
+  font-weight: 600;
+  color: var(--text-secondary);
+  font-style: normal;
+}
+
+.experience-detail-separator {
+  color: var(--text-secondary);
+  opacity: 0.7;
+}
+
+/* ============================================
+   PANEL BODY
+   ============================================ */
+
+.experience-detail-body {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: 1.25rem;
+}
+
+.experience-detail-intro-block {
+  padding: 0.875rem 0.9375rem 0.8125rem;
+  border-radius: 1.125rem;
+  background: var(--exp-intro-bg);
+  border: 1px solid var(--exp-intro-border);
+}
+
+.experience-detail-label {
+  display: inline-block;
+  margin-bottom: 0.5rem;
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-secondary);
+}
+
+.experience-detail-intro {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: var(--text-secondary);
+  text-wrap: pretty;
+}
+
+/* ============================================
+   HIGHLIGHTS — Avec animation cascade
+   ============================================ */
+
+.experience-detail-highlights {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  align-items: stretch;
+}
+
+.experience-detail-highlight {
+  padding: 0.875rem;
+  border-radius: 1.125rem;
+  display: grid;
+  grid-template-columns: 2.125rem minmax(0, 1fr);
+  gap: 0.75rem;
+  align-items: start;
+  height: 100%;
+
+  background: var(--exp-highlight-bg);
+  border: 1px solid var(--exp-highlight-border);
+  box-shadow: 0 0.5rem 1.25rem rgba(0, 0, 0, 0.04);
+
+  opacity: 0;
+  animation: highlightFadeIn 0.5s ease-out forwards;
+  animation-delay: var(--highlight-delay, 0ms);
+}
+
+@keyframes highlightFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(0.5rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.experience-detail-highlight:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+  justify-self: center;
+  max-width: 32.5rem;
+}
+
+.experience-detail-highlight-index {
+  width: 2.125rem;
+  height: 2.125rem;
+  border-radius: 0.625rem;
+  font-size: 0.76rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  background: var(--exp-highlight-index-bg);
+  color: var(--exp-highlight-index-text);
+}
+
+.experience-detail-highlight-text {
+  margin: 0;
+  font-size: 0.93rem;
+  line-height: 1.62;
+  color: var(--text-secondary);
+  text-wrap: pretty;
+}
+
+/* ============================================
+   FOOTER & TAGS
+   ============================================ */
+
+.experience-detail-footer {
+  padding-top: 0.125rem;
+}
+
+.experience-detail-tags {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.experience-detail-tag {
+  padding: 0.375rem 0.625rem;
+  font-size: 0.78rem;
+  border-radius: 999px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  background: var(--exp-tag-bg);
+  color: var(--exp-tag-text);
+  border: 1px solid var(--exp-tag-border);
+}
+
+/* ============================================
+   PANEL INLINE / DESKTOP — Visibilité par défaut
+   ============================================ */
+
+.experience-detail-panel-inline {
+  display: none; /* Caché en desktop */
+}
+
+.experience-detail-panel-desktop {
+  display: block; /* Visible en desktop */
+}
+
+.experience-detail-close {
+  display: none;
+  background: var(--exp-tag-bg);
+  border: 1px solid var(--exp-tag-border);
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.experience-detail-close:hover {
+  transform: scale(1.05);
+}
+
+/* ============================================
+   RESPONSIVE — Tablette large (≤ 1100px)
+   ============================================ */
+
+@media (max-width: 1100px) {
+  .experience-timeline-shell {
+    max-width: 100%;
+  }
+
+  .experience-timeline {
+    gap: 0.875rem;
+  }
+
+  .experience-stop-card {
+    width: min(100%, 16.25rem);
+  }
+
+  .experience-stop-badge {
+    display: none;
+  }
+
+  .experience-detail-highlights {
+    grid-template-columns: 1fr;
+  }
+
+  .experience-detail-highlight:last-child:nth-child(odd) {
+    max-width: 100%;
+  }
+}
+
+/* ============================================
+   RESPONSIVE — Tablette/Mobile (≤ 820px)
+   ============================================
+   Timeline horizontale → cartes verticales
+   Panel inline activé entre les cards (entre N et N+1) */
+
+@media (max-width: 820px) {
+  .experience-header {
+    margin-bottom: 2.25rem;
+  }
+
+  .experience-helper {
+    max-width: 32.5rem;
+    margin: 0.75rem auto 0;
+    font-size: 0.9rem;
+    line-height: 1.6;
+  }
+
+  .experience-timeline-shell {
+    max-width: 42.5rem;
+    margin-bottom: 1.75rem;
+    padding: 0;
+  }
+
+  .experience-timeline-track,
+  .experience-timeline-progress {
+    display: none;
+  }
+
+  .experience-timeline {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.875rem;
+  }
+
+  .experience-stop,
+  .experience-stop.is-top,
+  .experience-stop.is-bottom {
+    padding: 0;
+    align-items: stretch;
+  }
+
+  .experience-stop-node {
+    display: none;
+  }
+
+  .experience-stop-card {
+    width: 100%;
+    height: auto;
+    min-height: 6.5rem;
+    grid-template-columns: 3.5rem minmax(0, 1fr);
+    gap: 0.875rem;
+    padding: 0.9375rem;
+    border-radius: 1.375rem;
+  }
+
+  .experience-stop-logo-shell {
+    width: 3.5rem;
+    height: 3.5rem;
+    border-radius: 1rem;
+  }
+
+  .experience-stop-topline {
+    align-items: center;
+  }
+
+  .experience-stop-badge {
+    display: inline-flex;
+    font-size: 0.65rem;
+    padding: 0.3125rem 0.5rem;
+  }
+
+  .experience-stop-company {
+    font-size: 1rem;
+  }
+
+  .experience-stop-role {
+    font-size: 0.84rem;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+  }
+
+  /* CORRIGÉ : couleur de la card active VERTE (cohérente site)
+     au lieu d'orange. Le shadow utilise --exp-card-shadow-active
+     qui est défini dans les variables (vert sauge / vert clair) */
+  .experience-stop.is-active .experience-stop-card {
+    border-color: var(--exp-card-border-active);
+    box-shadow:
+      0 0.875rem 1.75rem var(--exp-card-shadow-active),
+      0 0 0 2px var(--exp-card-border-active);
+  }
+
+  /* On cache le panel desktop sur mobile */
+  .experience-detail-panel-desktop {
+    display: none;
+  }
+
+  /* On affiche le panel inline (rendu directement après le bouton actif via le Fragment) */
+  .experience-detail-panel-inline {
+    display: block;
+    width: 100%;
+    max-width: 42.5rem;
+    margin: -0.125rem auto 0; /* Léger overlap visuel avec la card du dessus */
+    padding: 1.375rem 1.125rem;
+    border-radius: 1.625rem;
+  }
+
+  .experience-detail-close {
+    display: flex;
+    position: absolute;
+    top: 0.875rem;
+    right: 0.875rem;
+    z-index: 5;
+    width: 2.125rem;
+    height: 2.125rem;
+    border-radius: 50%;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .experience-detail-top {
+    grid-template-columns: 4.25rem minmax(0, 1fr);
+    gap: 0.875rem;
+  }
+
+  .experience-detail-logo-shell {
+    width: 4.25rem;
+    height: 4.25rem;
+    border-radius: 1.125rem;
+  }
+
+  .experience-detail-company {
+    font-size: 1.42rem;
+  }
+
+  .experience-detail-intro,
+  .experience-detail-highlight-text {
+    font-size: 0.94rem;
+    line-height: 1.7;
+  }
+}
+
+/* ============================================
+   RESPONSIVE — Mobile (≤ 560px)
+   ============================================ */
+
+@media (max-width: 560px) {
+  .experience-header {
+    margin-bottom: 2rem;
+  }
+
+  .experience-helper {
+    font-size: 0.86rem;
+  }
+
+  .experience-timeline-shell {
+    margin-bottom: 1.5rem;
+  }
+
+  .experience-timeline {
+    gap: 0.75rem;
+  }
+
+  .experience-stop-card {
+    min-height: auto;
+    grid-template-columns: 3rem minmax(0, 1fr);
+    gap: 0.75rem;
+    padding: 0.8125rem;
+    border-radius: 1.25rem;
+  }
+
+  .experience-stop-logo-shell {
+    width: 3rem;
+    height: 3rem;
+    border-radius: 0.875rem;
+  }
+
+  .experience-stop-topline {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  .experience-stop-period {
+    max-width: 65%;
+    font-size: 0.62rem;
+    line-height: 1.25;
+    white-space: normal;
+  }
+
+  .experience-stop-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    padding: 0.3125rem 0.5rem;
+    font-size: 0.58rem;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+
+  .experience-stop-company {
+    font-size: 0.96rem;
+    line-height: 1.2;
+  }
+
+  .experience-stop-role {
+    font-size: 0.8rem;
+    line-height: 1.4;
+  }
+
+  .experience-detail-panel-inline {
+    padding: 1.125rem 0.9375rem;
+    border-radius: 1.375rem;
+  }
+
+  .experience-detail-top {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+
+  .experience-detail-logo-shell {
+    width: 4rem;
+    height: 4rem;
+    border-radius: 1.0625rem;
+  }
+
+  .experience-detail-role {
+    font-size: 0.74rem;
+    line-height: 1.35;
+  }
+
+  .experience-detail-company {
+    font-size: 1.25rem;
+    line-height: 1.15;
+  }
+
+  .experience-detail-meta {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.125rem;
+  }
+
+  .experience-detail-separator {
+    display: none;
+  }
+
+  .experience-detail-location,
+  .experience-detail-period {
+    font-size: 0.88rem;
+  }
+
+  .experience-detail-intro-block {
+    padding: 0.875rem;
+    border-radius: 1.0625rem;
+  }
+
+  .experience-detail-intro {
+    font-size: 0.9rem;
+    line-height: 1.65;
+  }
+
+  .experience-detail-highlight {
+    grid-template-columns: 2.125rem minmax(0, 1fr);
+    gap: 0.625rem;
+    padding: 0.8125rem;
+    border-radius: 1.0625rem;
+  }
+
+  .experience-detail-highlight-text {
+    font-size: 0.88rem;
+    line-height: 1.62;
+  }
+
+  .experience-detail-tags {
+    gap: 0.4375rem;
+  }
+
+  .experience-detail-tag {
+    font-size: 0.75rem;
+    padding: 0.375rem 0.5625rem;
+  }
+}
+
+/* ============================================
+   RESPONSIVE — Très petits mobiles (≤ 390px)
+   ============================================ */
+
+@media (max-width: 390px) {
+  .experience-stop-card {
+    grid-template-columns: 2.625rem minmax(0, 1fr);
+    gap: 0.625rem;
+    padding: 0.75rem;
+  }
+
+  .experience-stop-logo-shell {
+    width: 2.625rem;
+    height: 2.625rem;
+    border-radius: 0.75rem;
+  }
+
+  .experience-stop-company {
+    font-size: 0.9rem;
+  }
+
+  .experience-stop-role {
+    font-size: 0.76rem;
+  }
+
+  .experience-stop-badge {
+    padding: 0.25rem 0.4375rem;
+    font-size: 0.55rem;
+  }
+
+  .experience-stop-period {
+    max-width: 62%;
+  }
+
+  .experience-detail-panel-inline {
+    padding: 1rem 0.8125rem;
+  }
+
+  .experience-detail-company {
+    font-size: 1.16rem;
+  }
+}
+
+/* ============================================
+   ACCESSIBILITÉ — Reduced Motion
+   ============================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  .experience-stop-node,
+  .experience-stop-node-core,
+  .experience-stop-card,
+  .experience-stop-badge,
+  .experience-detail-close,
+  .experience-timeline-progress {
+    transition: none !important;
+  }
+
+  .experience-stop:hover .experience-stop-node,
+  .experience-stop:hover .experience-stop-card,
+  .experience-stop:hover .experience-stop-badge.is-inactive,
+  .experience-detail-close:hover {
+    transform: none !important;
+  }
+
+  .experience-stop-node-pulse {
+    animation: none !important;
+    opacity: 0.4;
+    transform: scale(1);
+  }
+
+  .experience-detail-panel {
+    animation: none !important;
+  }
+
+  .experience-detail-highlight {
+    animation: none !important;
+    opacity: 1 !important;
+  }
+}

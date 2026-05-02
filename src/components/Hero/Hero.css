@@ -1,0 +1,575 @@
+/* ============================================
+   VARIABLES — Palette du Hero
+   ============================================ */
+
+body.light {
+  --hero-accent: #2d5a3d;
+  --hero-accent-soft: #8ba891;
+  --hero-available: #16a34a;
+  --hero-available-glow: rgba(22, 163, 74, 0.4);
+  --hero-badge-bg: rgba(22, 163, 74, 0.08);
+  --hero-badge-border: rgba(22, 163, 74, 0.18);
+  --hero-cta-bg: #243127;
+  --hero-cta-text: #fffcf6;
+  --hero-cta-shadow: rgba(36, 49, 39, 0.25);
+  --hero-cta-hover: #1a2620;
+  --hero-social-bg: rgba(255, 252, 246, 0.6);
+  --hero-social-border: rgba(36, 49, 39, 0.12);
+  --hero-social-hover: rgba(36, 49, 39, 0.06);
+  --hero-image-glow: rgba(120, 140, 120, 0.25);
+  --hero-image-halo: rgba(36, 49, 39, 0.08);
+}
+
+body.dark {
+  --hero-accent: #b7e4c7;
+  --hero-accent-soft: #b7e4c7;
+  --hero-available: #4ade80;
+  --hero-available-glow: rgba(74, 222, 128, 0.5);
+  --hero-badge-bg: rgba(74, 222, 128, 0.1);
+  --hero-badge-border: rgba(74, 222, 128, 0.22);
+  --hero-cta-bg: #e6f4ec;
+  --hero-cta-text: #081c15;
+  --hero-cta-shadow: rgba(0, 0, 0, 0.4);
+  --hero-cta-hover: #ffffff;
+  --hero-social-bg: rgba(255, 255, 255, 0.06);
+  --hero-social-border: rgba(230, 244, 236, 0.14);
+  --hero-social-hover: rgba(255, 255, 255, 0.1);
+  --hero-image-glow: rgba(34, 197, 94, 0.18);
+  --hero-image-halo: rgba(230, 244, 236, 0.1);
+}
+
+/* ============================================
+   HERO SECTION
+   ============================================ */
+
+.hero-section {
+  min-height: 100svh;
+  width: 100%;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
+  padding-inline: clamp(2rem, 6vw, 5rem);
+  padding-top: clamp(2rem, 5vw, 3rem);
+  padding-bottom: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+/* ============================================
+   MAIN GRID
+   ============================================ */
+
+.hero-main {
+  width: 100%;
+  max-width: 90rem;
+
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(14rem, 0.9fr);
+  align-items: center;
+  gap: clamp(2rem, 5vw, 4rem);
+}
+
+.hero-left {
+  width: 100%;
+  max-width: 44rem;
+}
+
+/* ============================================
+   ANIMATIONS D'ENTRÉE EN CASCADE
+   ============================================
+   Chaque élément apparaît en fade + slide-up avec un délai croissant.
+   Effet "révélation progressive" qui crée du rythme. */
+
+@keyframes heroFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(1rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-availability,
+.hero-kicker,
+.hero-name,
+.hero-container,
+.hero-location,
+.hero-summary,
+.hero-cta,
+.hero-image-wrapper {
+  animation: heroFadeUp 0.6s ease-out backwards;
+}
+
+/* Délais en cascade (timing musical : chaque élément 0.1s après le précédent) */
+.hero-availability    { animation-delay: 0.05s; }
+.hero-kicker          { animation-delay: 0.15s; }
+.hero-name            { animation-delay: 0.25s; }
+.hero-container       { animation-delay: 0.35s; }
+.hero-location        { animation-delay: 0.45s; }
+.hero-summary         { animation-delay: 0.55s; }
+.hero-cta             { animation-delay: 0.65s; }
+.hero-image-wrapper   { animation-delay: 0.3s; }
+
+/* ============================================
+   BADGE DISPONIBILITÉ
+   ============================================ */
+
+.hero-availability {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+
+  margin: 0 0 clamp(1rem, 2.5vw, 1.4rem);
+  padding: 0.4rem 0.85rem;
+
+  background: var(--hero-badge-bg);
+  border: 1px solid var(--hero-badge-border);
+  border-radius: 999px;
+
+  font-size: clamp(0.78rem, 0.95vw, 0.85rem);
+  font-weight: 600;
+  color: var(--hero-available);
+  letter-spacing: 0.01em;
+
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+
+/* Dot vert qui pulse (effet "vivant") */
+.hero-availability-dot {
+  position: relative;
+  width: 0.5rem;
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  background: var(--hero-available);
+  flex-shrink: 0;
+}
+
+/* Pulse externe (anneau qui s'étend et disparaît) */
+.hero-availability-dot::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--hero-available);
+  animation: pulseRing 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes pulseRing {
+  0% {
+    transform: scale(1);
+    opacity: 0.6;
+  }
+  100% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+
+/* ============================================
+   TEXT
+   ============================================ */
+
+.hero-kicker {
+  margin: 0 0 clamp(0.8rem, 2vw, 1rem);
+
+  font-size: clamp(0.9rem, 1vw, 1rem);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  opacity: 0.65;
+
+  color: var(--text-secondary);
+}
+
+.hero-name {
+  margin: 0 0 clamp(1rem, 2vw, 1.2rem);
+
+  font-size: clamp(2.8rem, 7vw, 5rem);
+  font-weight: 400; /* Augmenté de 300 à 400 pour plus de présence */
+
+  letter-spacing: clamp(-0.12rem, -0.3vw, -0.05rem);
+  line-height: 0.96;
+
+  color: var(--text-primary);
+}
+
+.hero-name span {
+  color: var(--hero-accent-soft);
+  font-weight: 600; /* Le nom de famille en accent — plus marqué */
+}
+
+body.dark .hero-name span {
+  color: #b7e4c7;
+}
+
+.hero-container {
+  text-align: left;
+}
+
+.hero-role {
+  margin: 0 0 clamp(0.4rem, 1vw, 0.55rem);
+
+  font-size: clamp(1.35rem, 3vw, 2.2rem);
+  font-weight: 300;
+  line-height: 1.08;
+
+  white-space: pre-line;
+  color: var(--text-primary);
+}
+
+.hero-subrole {
+  margin: 0;
+
+  font-size: clamp(1rem, 2vw, 1.4rem);
+  font-weight: 300;
+  line-height: 1.35;
+
+  white-space: pre-line;
+  opacity: 0.95;
+
+  color: var(--text-secondary);
+}
+
+/* ============================================
+   LOCATION — Avec icône MapPin
+   ============================================ */
+
+.hero-location {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+
+  margin: clamp(0.9rem, 2vw, 1.2rem) 0 0;
+
+  font-size: clamp(0.88rem, 1vw, 0.95rem);
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.hero-location svg {
+  flex-shrink: 0;
+  opacity: 0.8;
+}
+
+/* ============================================
+   SUMMARY
+   ============================================ */
+
+.hero-summary {
+  max-width: 41rem;
+
+  margin: clamp(1.3rem, 3vw, 1.7rem) 0 clamp(1.4rem, 3vw, 1.8rem);
+
+  font-size: clamp(0.95rem, 1.2vw, 1.05rem);
+  line-height: 1.8;
+
+  font-style: italic;
+  color: var(--text-muted);
+}
+
+/* ============================================
+   CTA — Bouton principal + réseaux
+   ============================================ */
+
+.hero-cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: clamp(0.9rem, 2vw, 1.2rem);
+}
+
+/* Bouton principal "Me contacter" */
+.primary-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+
+  padding: clamp(0.85rem, 1.5vw, 0.95rem)
+           clamp(1.4rem, 2.5vw, 1.7rem);
+
+  border-radius: 0.9rem;
+  border: 1px solid transparent;
+
+  background: var(--hero-cta-bg);
+  color: var(--hero-cta-text);
+
+  font-size: clamp(0.9rem, 1vw, 0.98rem);
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+
+  box-shadow: 0 10px 24px var(--hero-cta-shadow);
+
+  transition:
+    transform 0.25s ease,
+    background-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.primary-btn:hover {
+  transform: translateY(-2px);
+  background: var(--hero-cta-hover);
+  box-shadow: 0 14px 32px var(--hero-cta-shadow);
+}
+
+.primary-btn:active {
+  transform: translateY(0);
+}
+
+/* Flèche qui glisse au hover (détail premium type Stripe/Vercel) */
+.primary-btn-arrow {
+  transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.primary-btn:hover .primary-btn-arrow {
+  transform: translateX(0.2rem);
+}
+
+/* ============================================
+   RÉSEAUX SOCIAUX — Boutons icônes circulaires
+   ============================================ */
+
+.hero-socials {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.hero-social-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 2.6rem;
+  aspect-ratio: 1 / 1;
+
+  border-radius: 50%;
+  border: 1px solid var(--hero-social-border);
+  background: var(--hero-social-bg);
+  color: var(--text-primary);
+
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+
+  transition:
+    transform 0.25s ease,
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    color 0.25s ease;
+}
+
+.hero-social-btn:hover {
+  transform: translateY(-2px);
+  background: var(--hero-social-hover);
+  border-color: var(--hero-accent-soft);
+  color: var(--hero-accent);
+}
+
+/* ============================================
+   IMAGE — Photo ronde + shadow + zoom hover
+   ============================================ */
+
+.hero-image-wrapper {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.hero-image-container {
+  position: relative;
+
+  width: min(78%, 24rem);
+  aspect-ratio: 1 / 1;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+  overflow: visible;
+}
+
+/* On désactive les effets halo/glow si tu veux une image plus propre */
+.hero-image-halo,
+.hero-image-glow {
+  display: none;
+}
+
+.hero-image {
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+  object-position: center;
+
+  border-radius: 50%;
+  display: block;
+
+  box-shadow:
+    0 24px 55px rgba(36, 49, 39, 0.22),
+    0 10px 25px rgba(36, 49, 39, 0.14);
+
+  transition:
+    transform 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+.hero-image-container:hover .hero-image {
+  transform: scale(1.06);
+
+  box-shadow:
+    0 32px 70px rgba(36, 49, 39, 0.28),
+    0 14px 32px rgba(36, 49, 39, 0.18);
+}
+
+body.dark .hero-image {
+  box-shadow:
+    0 28px 70px rgba(0, 0, 0, 0.48),
+    0 12px 30px rgba(0, 0, 0, 0.32);
+}
+
+body.dark .hero-image-container:hover .hero-image {
+  box-shadow:
+    0 36px 85px rgba(0, 0, 0, 0.58),
+    0 16px 38px rgba(0, 0, 0, 0.38);
+}
+
+/* ============================================
+   RESPONSIVE — Tablette (≤ 992px)
+   ============================================ */
+
+@media (max-width: 992px) {
+  .hero-section {
+    min-height: auto;
+    padding-top: clamp(3rem, 6vw, 4rem);
+    padding-bottom: clamp(2rem, 4vw, 3rem);
+  }
+
+  .hero-main {
+    grid-template-columns: 1fr;
+    gap: clamp(1.5rem, 4vw, 2rem);
+  }
+
+  .hero-left {
+    max-width: 100%;
+    text-align: center;
+  }
+
+  .hero-container {
+    text-align: center;
+  }
+
+  .hero-summary {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  /* Centrer tous les éléments inline-flex */
+  .hero-availability,
+  .hero-location {
+    /* On garde inline-flex (s'auto-centre dans le parent text-align: center) */
+  }
+
+  .hero-cta {
+    justify-content: center;
+  }
+
+  .hero-role {
+    padding-bottom: 0.23rem;
+  }
+
+  .hero-image-wrapper {
+    order: -1; /* Image en haut sur mobile/tablette */
+  }
+
+  .hero-image-container {
+    width: min(56%, 19rem);
+  }
+}
+
+/* ============================================
+   RESPONSIVE — Mobile (≤ 640px)
+   ============================================ */
+
+@media (max-width: 640px) {
+  .hero-name {
+    font-size: clamp(2.01rem, 15vw, 3.4rem);
+  }
+
+  .hero-role {
+    font-size: clamp(1.25rem, 6vw, 1.55rem);
+    padding-bottom: 0.23rem;
+  }
+
+  .hero-summary {
+    line-height: 1.75;
+  }
+
+  /* Sur mobile, le CTA prend toute la largeur, les réseaux en dessous */
+  .hero-cta {
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .primary-btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .hero-socials {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .hero-image-container {
+    width: min(68%, 15.5rem);
+  }
+  .primary-btn-arrow {
+    display: none;
+  }
+}
+
+/* ============================================
+   ACCESSIBILITÉ — Reduced Motion
+   ============================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-availability,
+  .hero-kicker,
+  .hero-name,
+  .hero-container,
+  .hero-location,
+  .hero-summary,
+  .hero-cta,
+  .hero-image-wrapper {
+    animation: none !important;
+  }
+
+  .hero-availability-dot::before,
+  .hero-image-halo {
+    animation: none !important;
+  }
+
+  .hero-image-container:hover,
+  .primary-btn:hover,
+  .primary-btn:hover .primary-btn-arrow,
+  .hero-social-btn:hover {
+    transform: none !important;
+  }
+}
+
+/* ============================================
+   FOCUS VISIBLE
+   ============================================ */
+
+.primary-btn:focus-visible,
+.hero-social-btn:focus-visible {
+  outline: 2px solid var(--hero-accent);
+  outline-offset: 3px;
+}

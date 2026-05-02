@@ -1,0 +1,568 @@
+/* ============================================
+   VARIABLES — Palette de l'Education
+   ============================================ */
+
+body.light {
+  --edu-line: rgba(80, 95, 82, 0.22);
+  --edu-line-soft: rgba(80, 95, 82, 0.06);
+  --edu-line-mid: rgba(80, 95, 82, 0.08);
+  --edu-pulse: rgba(45, 90, 61, 0.35);
+  --edu-pulse-core: #2d5a3d;
+  --edu-logo-bg: rgba(255, 252, 246, 0.96);
+  --edu-logo-border: rgba(255, 252, 246, 0.98);
+  --edu-logo-shadow:
+    0 1.25rem 2.75rem rgba(60, 70, 60, 0.12),
+    0 0.5rem 1.125rem rgba(60, 70, 60, 0.06);
+  --edu-logo-inner-ring: rgba(60, 70, 60, 0.05);
+}
+
+body.dark {
+  --edu-line: rgba(230, 244, 236, 0.18);
+  --edu-line-soft: rgba(230, 244, 236, 0.03);
+  --edu-line-mid: rgba(230, 244, 236, 0.05);
+  --edu-pulse: rgba(74, 222, 128, 0.45);
+  --edu-pulse-core: #4ade80;
+  --edu-logo-bg: rgba(255, 255, 255, 0.07);
+  --edu-logo-border: rgba(255, 255, 255, 0.08);
+  --edu-logo-shadow:
+    0 1.375rem 3rem rgba(0, 0, 0, 0.34),
+    0 0.625rem 1.375rem rgba(0, 0, 0, 0.16);
+  --edu-logo-inner-ring: rgba(230, 244, 236, 0.05);
+}
+
+/* ============================================
+   SECTION
+   ============================================ */
+
+.education-section {
+  width: 100%;
+  overflow: hidden;
+  padding-top: clamp(2.5rem, 5vw, 4rem);
+}
+
+/* ============================================
+   HEADER
+   ============================================ */
+
+.education-header {
+  width: min(100%, 47.5rem);
+  margin: 0 auto clamp(3rem, 6vw, 5.5rem);
+  text-align: center;
+
+  opacity: 0;
+  transform: translateY(1.5rem);
+  transition: opacity 0.9s ease, transform 0.9s ease;
+}
+
+.education-section.line-visible .education-header {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ============================================
+   TIMELINE — La ligne verticale animée
+   ============================================ */
+
+.education-timeline {
+  position: relative;
+  width: min(100%, 77.5rem);
+  margin: 0 auto;
+  padding: 0;
+  list-style: none; /* Reset pour le <ol> */
+}
+
+/* Ligne centrale qui se déploie verticalement */
+.education-timeline::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 0.125rem;
+  border-radius: 999px;
+
+  background: linear-gradient(
+    to bottom,
+    var(--edu-line-soft),
+    var(--edu-line),
+    var(--edu-line-mid)
+  );
+
+  transform: translateX(-50%) scaleY(0);
+  transform-origin: top center;
+  transition: transform 1.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.education-section.line-visible .education-timeline::before {
+  transform: translateX(-50%) scaleY(1);
+}
+
+/* ============================================
+   ITEM — Une formation
+   ============================================ */
+
+.education-item {
+  position: relative;
+  display: grid;
+  grid-template-columns:
+    minmax(0, 1fr)
+    clamp(7rem, 14vw, 13.75rem)
+    minmax(0, 1fr);
+  align-items: center;
+  margin-bottom: clamp(3.5rem, 6vw, 5.75rem);
+}
+
+.education-item:last-child {
+  margin-bottom: 0;
+}
+
+/* ============================================
+   CONTENT — Bloc texte (gauche ou droite)
+   ============================================ */
+
+.education-content {
+  width: min(100%, 26.25rem);
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  word-break: normal;
+
+  opacity: 0;
+  transition:
+    opacity 0.95s ease,
+    transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.education-item.left .education-content {
+  justify-self: end;
+  padding-right: clamp(1.25rem, 3vw, 2.5rem);
+  text-align: right;
+  transform: translateY(2.4rem) translateX(-1.8rem);
+}
+
+.education-item.right .education-content {
+  justify-self: start;
+  padding-left: clamp(1.25rem, 3vw, 2.5rem);
+  text-align: left;
+  transform: translateY(2.4rem) translateX(1.8rem);
+}
+
+/* État visible : on remet l'élément à sa position naturelle */
+.education-item.is-visible .education-content {
+  opacity: 1;
+  transform: translateY(0) translateX(0);
+}
+
+/* ============================================
+   CENTER — La colonne du logo
+   ============================================ */
+
+.education-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+}
+
+/* ============================================
+   LOGO WRAPPER — Cercle avec logo + pulse
+   ============================================ */
+
+.education-logo-wrapper {
+  position: relative;
+  width: clamp(5.8rem, 10vw, 9.75rem);
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  overflow: visible; /* Important pour que le pulse sorte du cercle */
+
+  background: var(--edu-logo-bg);
+  border: clamp(0.25rem, 0.5vw, 0.45rem) solid var(--edu-logo-border);
+  box-shadow: var(--edu-logo-shadow);
+
+  opacity: 0;
+  transform: translateY(5rem) scale(0.82);
+  transition:
+    opacity 1s ease,
+    transform 1s cubic-bezier(0.18, 0.9, 0.2, 1.08),
+    box-shadow 0.35s ease;
+}
+
+/* Anneau intérieur (subtil) */
+.education-logo-wrapper::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  pointer-events: none;
+  box-shadow: inset 0 0 0 1px var(--edu-logo-inner-ring);
+}
+
+.education-logo-wrapper:hover {
+  transform: translateY(-0.45rem) scale(1.03);
+}
+
+.education-item.is-visible .education-logo-wrapper {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* Hover ne fonctionne que si l'item est visible */
+.education-item.is-visible .education-logo-wrapper:hover {
+  transform: translateY(-0.45rem) scale(1.03);
+}
+
+/* ============================================
+   PULSE — Halo lumineux autour du logo
+   ============================================
+   Petit point qui pulse derrière le logo, donne une sensation
+   "vivante" à la timeline. Visible uniquement quand l'item est is-visible. */
+
+.education-pulse {
+  position: absolute;
+  inset: -8%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    var(--edu-pulse) 0%,
+    transparent 60%
+  );
+  opacity: 0;
+  pointer-events: none;
+  z-index: -1; /* Derrière le logo */
+}
+
+.education-item.is-visible .education-pulse {
+  animation: pulseExpand 3s ease-in-out infinite;
+  /* Délai aligné sur l'apparition du logo */
+  animation-delay: 0.8s;
+}
+
+@keyframes pulseExpand {
+  0%, 100% {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+}
+
+/* Petit point central plus dense (le "cœur" du pulse) */
+.education-pulse::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0.5rem;
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  background: var(--edu-pulse-core);
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 1rem var(--edu-pulse);
+  /* Le point lumineux n'est visible que pour signaler l'événement,
+     pas en permanence : on le cache derrière le logo. */
+  opacity: 0;
+}
+
+/* ============================================
+   LOGO IMAGE
+   ============================================ */
+
+.education-logo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%; /* Pour s'assurer que l'image est bien cropée en cercle */
+  position: relative;
+  z-index: 1; /* Au-dessus du pulse */
+}
+
+/* ============================================
+   TEXTE
+   ============================================ */
+
+/* Period : <time> avec poids 700 (Inter supporte 700) */
+.education-period {
+  display: inline-block;
+  margin-bottom: clamp(0.45rem, 1vw, 0.65rem);
+
+  font-size: clamp(0.9rem, 1vw, 1.25rem);
+  font-weight: 700; /* Corrigé de 760 → 700 (poids supporté par Inter) */
+  letter-spacing: 0.01em;
+
+  color: var(--text-primary);
+  opacity: 0.86;
+
+  font-style: normal; /* <time> a un style italic par défaut dans certains UA */
+}
+
+.education-degree {
+  margin: 0 0 clamp(0.5rem, 1vw, 0.75rem);
+
+  font-size: clamp(1.1rem, 1.45vw, 1.75rem);
+  font-weight: 700; /* Corrigé de 650 → 700 */
+  letter-spacing: -0.02em;
+  line-height: 1.22;
+
+  color: var(--text-primary);
+
+  text-wrap: pretty;
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+
+.education-school {
+  margin: 0 0 clamp(0.5rem, 1vw, 0.75rem);
+
+  font-size: clamp(0.9rem, 1vw, 0.96rem);
+  font-weight: 600; /* Corrigé de 620 → 600 */
+  line-height: 1.5;
+
+  color: var(--text-secondary);
+
+  text-wrap: pretty;
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.education-description {
+  margin: 0;
+
+  font-size: clamp(0.88rem, 0.95vw, 0.95rem);
+  line-height: 1.85;
+
+  color: var(--text-secondary);
+  white-space: pre-line;
+  text-wrap: pretty;
+
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+/* ============================================
+   EMPTY — Colonne vide pour la grille alternée
+   ============================================ */
+
+.education-empty {
+  width: 100%;
+}
+
+/* ============================================
+   FOCUS VISIBLE — Si le logo devient cliquable plus tard
+   ============================================ */
+
+.education-logo-wrapper:focus-visible {
+  outline: 2px solid var(--edu-pulse-core);
+  outline-offset: 4px;
+}
+
+/* ============================================
+   RESPONSIVE — Tablette (≤ 992px)
+   ============================================
+   Ligne déplacée à gauche, items en colonne unique */
+
+@media (max-width: 992px) {
+  .education-timeline {
+    width: min(100%, 48rem);
+  }
+
+  .education-timeline::before {
+    left: clamp(2.25rem, 8vw, 3rem);
+    transform: scaleY(0);
+  }
+
+  .education-section.line-visible .education-timeline::before {
+    transform: scaleY(1);
+  }
+
+  .education-item {
+    grid-template-columns: clamp(4.5rem, 10vw, 5.5rem) minmax(0, 1fr);
+    gap: clamp(1rem, 3vw, 1.5rem);
+    align-items: start;
+    margin-bottom: clamp(3rem, 6vw, 4rem);
+  }
+
+  .education-empty {
+    display: none;
+  }
+
+  .education-center {
+    grid-column: 1;
+    grid-row: 1;
+    justify-content: center;
+    align-self: start;
+    padding-top: 0.1rem;
+  }
+
+  .education-content,
+  .education-item.left .education-content,
+  .education-item.right .education-content {
+    grid-column: 2;
+    grid-row: 1;
+    width: 100%;
+    max-width: 100%;
+    padding: 0;
+    justify-self: start;
+    text-align: left;
+    transform: translateY(1.8rem) translateX(0.8rem);
+  }
+
+  .education-logo-wrapper {
+    width: clamp(3.8rem, 8vw, 4.8rem);
+    transform: translateY(3rem) scale(0.84);
+  }
+
+  /* Pulse adapté à la taille du logo */
+  .education-pulse {
+    inset: -12%;
+  }
+}
+
+/* ============================================
+   RESPONSIVE — Mobile (≤ 640px)
+   ============================================ */
+
+@media (max-width: 640px) {
+  .education-header {
+    width: min(100%, 34rem);
+    margin-bottom: 2.75rem;
+  }
+
+  .education-timeline {
+    width: 100%;
+  }
+
+  .education-timeline::before {
+    left: 1.55rem;
+  }
+
+  .education-item {
+    grid-template-columns: 3.1rem minmax(0, 1fr);
+    gap: 0.8rem;
+    margin-bottom: 3rem;
+  }
+
+  .education-center {
+    justify-content: center;
+    padding-top: 0.05rem;
+  }
+
+  .education-logo-wrapper {
+    width: 2.8rem;
+  }
+
+  .education-period {
+    font-size: 0.88rem;
+  }
+
+  .education-degree {
+    font-size: clamp(1rem, 4.4vw, 1.12rem);
+    line-height: 1.28;
+  }
+
+  .education-school {
+    font-size: 0.88rem;
+    line-height: 1.45;
+  }
+
+  .education-description {
+    font-size: 0.9rem;
+    line-height: 1.65;
+  }
+
+  .education-content,
+  .education-item.left .education-content,
+  .education-item.right .education-content {
+    width: 100%;
+    max-width: 100%;
+    padding-right: 0.35rem;
+    /* Réduit le translateX pour éviter overflow horizontal sur petits mobiles */
+    transform: translateY(1.5rem) translateX(0.4rem);
+  }
+}
+
+/* ============================================
+   RESPONSIVE — Petits mobiles (≤ 420px)
+   ============================================ */
+
+@media (max-width: 420px) {
+  .education-timeline::before {
+    left: 1.35rem;
+  }
+
+  .education-item {
+    grid-template-columns: 2.7rem minmax(0, 1fr);
+    gap: 0.65rem;
+  }
+
+  .education-logo-wrapper {
+    width: 2.45rem;
+  }
+
+  .education-period {
+    font-size: 0.82rem;
+  }
+
+  .education-degree {
+    font-size: 0.96rem;
+    line-height: 1.3;
+  }
+
+  .education-school {
+    font-size: 0.84rem;
+  }
+
+  .education-description {
+    font-size: 0.84rem;
+    line-height: 1.58;
+  }
+
+  .education-content,
+  .education-item.left .education-content,
+  .education-item.right .education-content {
+    padding-right: 0.45rem;
+    /* Encore moins de translateX pour les très petits écrans */
+    transform: translateY(1.2rem) translateX(0.2rem);
+  }
+}
+
+/* ============================================
+   ACCESSIBILITÉ — Reduced Motion
+   ============================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  /* On désactive toutes les animations d'apparition,
+     les éléments sont immédiatement visibles */
+  .education-header,
+  .education-content,
+  .education-item.left .education-content,
+  .education-item.right .education-content,
+  .education-logo-wrapper,
+  .education-timeline::before {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .education-section.line-visible .education-timeline::before {
+    transform: scaleY(1) !important;
+  }
+
+  /* Plus de pulse animé */
+  .education-pulse {
+    animation: none !important;
+    opacity: 0.4 !important;
+    transform: scale(1) !important;
+  }
+
+  /* Plus de hover scale */
+  .education-logo-wrapper:hover,
+  .education-item.is-visible .education-logo-wrapper:hover {
+    transform: none !important;
+  }
+}

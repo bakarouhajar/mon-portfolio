@@ -1,0 +1,379 @@
+/* ============================================
+   LOADER — Variables alignées avec la palette du site
+   ============================================ */
+
+.loader-screen.light {
+  /* Crème chaud (cohérent avec body.light du site) */
+  --loader-bg-from: #f8f7f2;
+  --loader-bg-to: #e8e4da;
+  --loader-text: #243127;
+  --loader-text-muted: rgba(36, 49, 39, 0.6);
+  --loader-accent: #243127;
+  --loader-accent-soft: rgba(36, 49, 39, 0.12);
+  --loader-glow: rgba(120, 140, 120, 0.18);
+  --loader-ring-track: rgba(36, 49, 39, 0.08);
+  --loader-logo-bg: rgba(255, 252, 246, 0.5);
+  --loader-logo-shadow: rgba(36, 49, 39, 0.12);
+}
+
+.loader-screen.dark {
+  /* Vert nuit profond (cohérent avec body.dark du site) */
+  --loader-bg-from: #0f2a1f;
+  --loader-bg-to: #04110c;
+  --loader-text: #e6f4ec;
+  --loader-text-muted: rgba(230, 244, 236, 0.6);
+  --loader-accent: #e6f4ec;
+  --loader-accent-soft: rgba(230, 244, 236, 0.18);
+  --loader-glow: rgba(34, 197, 94, 0.16);
+  --loader-ring-track: rgba(230, 244, 236, 0.08);
+  --loader-logo-bg: rgba(255, 255, 255, 0.04);
+  --loader-logo-shadow: rgba(0, 0, 0, 0.4);
+}
+
+/* ============================================
+   LOADER SCREEN — Container plein écran
+   ============================================ */
+
+.loader-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  overflow: hidden;
+  /* Gradient radial cohérent avec celui du body (du clair au foncé) */
+  background: radial-gradient(
+    circle at center,
+    var(--loader-bg-from),
+    var(--loader-bg-to)
+  );
+
+  /* Animation d'entrée du Loader (fade-in léger) */
+  animation: loaderFadeIn 0.4s ease-out backwards;
+
+  /* Transition pour le fade-out à la fin */
+  transition: opacity 0.5s ease, visibility 0s linear 0.5s;
+}
+
+/* État "exiting" : le Loader fade-out avant de se démonter */
+.loader-screen.exiting {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  /* Le contenu se contracte légèrement pour un effet "implosion" subtil */
+}
+
+.loader-screen.exiting .loader-content {
+  transform: scale(0.95);
+  opacity: 0;
+}
+
+@keyframes loaderFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* ============================================
+   GLOWS — Ambiance lumineuse en background
+   ============================================ */
+
+.loader-bg-effects {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.glow {
+  position: absolute;
+
+  width: clamp(12rem, 28vw, 19rem);
+  aspect-ratio: 1 / 1;
+
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    var(--loader-glow),
+    transparent 70%
+  );
+  filter: blur(clamp(2.5rem, 6vw, 4rem));
+  animation: floatGlow 6s ease-in-out infinite;
+  will-change: transform; /* Hint GPU pour fluidité */
+}
+
+.glow1 {
+  top: 18%;
+  left: 8%;
+}
+
+.glow2 {
+  right: 8%;
+  bottom: 18%;
+  animation-delay: 2s;
+  animation-direction: reverse;
+}
+
+/* ============================================
+   LOADER CONTENT — Bloc central
+   ============================================ */
+
+.loader-content {
+  position: relative;
+  z-index: 2;
+
+  width: min(90%, 26rem);
+  text-align: center;
+
+  /* Animation d'entrée : scale-up + fade */
+  animation: contentReveal 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) 0.2s backwards;
+
+  transition: transform 0.5s ease, opacity 0.4s ease;
+}
+
+@keyframes contentReveal {
+  from {
+    opacity: 0;
+    transform: scale(0.92) translateY(0.5rem);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* ============================================
+   LOGO WRAPPER — Logo + ring rotation
+   ============================================ */
+
+.loader-logo-wrapper {
+  position: relative;
+
+  width: clamp(5.8rem, 13vw, 7.5rem);
+  aspect-ratio: 1 / 1;
+
+  margin: 0 auto clamp(1.2rem, 3vw, 1.6rem);
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* ============================================
+   RING — Gradient coloré qui tourne
+   ============================================
+   Technique : on utilise conic-gradient (gradient en cercle) avec une
+   transition transparent → couleur → transparent. Au spin, ça donne
+   un effet "comète" très moderne (vu sur Vercel, Linear, etc.) */
+
+.loader-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+
+  /* Gradient conique : la queue lumineuse fait le tour */
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    transparent 200deg,
+    var(--loader-accent-soft) 280deg,
+    var(--loader-accent) 360deg
+  );
+
+  animation: spin 1.4s linear infinite;
+  will-change: transform;
+}
+
+/* Astuce : on creuse le centre du ring avec un mask pour ne garder que
+   l'anneau extérieur (le centre transparent laisse voir le fond) */
+.loader-ring::before {
+  content: "";
+  position: absolute;
+  inset: 0.18rem; /* Épaisseur de l'anneau */
+  border-radius: 50%;
+  background: var(--loader-bg-from);
+  /* On masque visuellement l'intérieur du conic-gradient */
+}
+
+/* Ring track de fond (cercle gris discret pour mieux voir la rotation) */
+.loader-ring::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 0.18rem solid var(--loader-ring-track);
+  /* Sous le gradient (z-index inférieur) */
+  z-index: -1;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ============================================
+   LOGO "HB" — Cercle central avec pulse
+   ============================================ */
+
+.loader-logo {
+  position: relative;
+  z-index: 1;
+
+  width: 70%;
+  aspect-ratio: 1 / 1;
+
+  border-radius: 50%;
+  border: 1.5px solid var(--loader-accent);
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  font-size: clamp(1.5rem, 3.6vw, 2rem);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  text-indent: 0.04em;
+
+  color: var(--loader-accent);
+  background: var(--loader-logo-bg);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  box-shadow: 0 0 1.5rem var(--loader-logo-shadow);
+
+  /* Pulse subtil : le logo "respire" pendant le chargement */
+  animation: logoPulse 2.4s ease-in-out infinite;
+  will-change: transform;
+}
+
+@keyframes logoPulse {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 0 1.5rem var(--loader-logo-shadow);
+  }
+  50% {
+    transform: scale(1.04);
+    box-shadow: 0 0 2.2rem var(--loader-logo-shadow);
+  }
+}
+
+/* ============================================
+   TEXTE "Loading..."
+   ============================================ */
+
+.loader-text {
+  margin: 0 0 clamp(1.2rem, 3vw, 1.5rem);
+
+  color: var(--loader-text);
+  font-size: clamp(0.95rem, 2.2vw, 1.15rem);
+  font-weight: 500;
+  letter-spacing: 0.03em;
+
+  /* On utilise un display:inline-block pour que les dots soient sur la même ligne */
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.1rem;
+}
+
+/* Dots animés (Loading. → Loading.. → Loading...) */
+.loader-dots {
+  display: inline-block;
+  min-width: 1.2rem; /* Largeur fixe pour éviter le saut du texte */
+  text-align: left;
+  color: var(--loader-text-muted);
+  font-weight: 700;
+}
+
+/* ============================================
+   PROGRESS BAR INDÉTERMINÉE
+   ============================================
+   Barre qui glisse de gauche à droite en boucle.
+   Cohérent avec la progress bar de la navbar (même couleur). */
+
+.loader-progress {
+  width: min(80%, 14rem);
+  margin: 0 auto;
+  height: 0.18rem;
+  border-radius: 999px;
+  background: var(--loader-ring-track);
+  overflow: hidden;
+}
+
+.loader-progress-bar {
+  width: 40%;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--loader-accent),
+    transparent
+  );
+  animation: progressSlide 1.6s ease-in-out infinite;
+}
+
+@keyframes progressSlide {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(350%);
+  }
+}
+
+/* ============================================
+   RESPONSIVE — Mobile (≤ 480px)
+   ============================================ */
+
+@media (max-width: 480px) {
+  .glow1 {
+    top: 12%;
+    left: -18%;
+  }
+
+  .glow2 {
+    right: -18%;
+    bottom: 12%;
+  }
+
+  .loader-content {
+    width: 86%;
+  }
+}
+
+/* ============================================
+   ACCESSIBILITÉ — Reduced Motion
+   ============================================
+   On désactive toutes les animations en boucle (spin, pulse, glow, dots)
+   mais on garde les fade-in/out qui sont des transitions ponctuelles. */
+
+@media (prefers-reduced-motion: reduce) {
+  .loader-ring,
+  .loader-logo,
+  .glow,
+  .loader-progress-bar {
+    animation: none !important;
+  }
+
+  /* Le ring sans rotation aurait l'air bizarre (gradient figé asymétrique).
+     On le remplace par un cercle plein discret. */
+  .loader-ring {
+    background: none;
+    border: 0.18rem solid var(--loader-accent-soft);
+    border-top-color: var(--loader-accent);
+  }
+
+  .loader-screen {
+    animation: none !important;
+  }
+
+  .loader-content {
+    animation: none !important;
+  }
+}

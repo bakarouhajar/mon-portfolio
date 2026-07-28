@@ -1,4 +1,4 @@
-import { Lock, Maximize2, Play } from "lucide-react";
+import { Lock, Maximize2 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
 const CATEGORY_LABELS = {
@@ -9,11 +9,6 @@ const CATEGORY_LABELS = {
   ai: "AI",
 };
 
-// Détecte si un projet contient au moins une vidéo dans ses médias
-function hasVideo(project) {
-  return project.media?.some((m) => m.type === "video");
-}
-
 function ProjectCard({ project, onClick }) {
   const { t } = useTranslation();
 
@@ -21,8 +16,6 @@ function ProjectCard({ project, onClick }) {
     t(`projectsSection.filters.${project.category}`) ||
     CATEGORY_LABELS[project.category] ||
     project.category;
-
-  const projectHasVideo = hasVideo(project);
 
   return (
     <article className="project-card" data-category={project.category}>
@@ -41,18 +34,6 @@ function ProjectCard({ project, onClick }) {
             loading="lazy"
             decoding="async"
           />
-
-          {/* Indicateur "vidéo disponible" */}
-          {projectHasVideo && (
-            <span
-              className="project-card-video-badge"
-              aria-label={t("projectsSection.ui.hasVideo") || "Vidéo disponible"}
-              title={t("projectsSection.ui.hasVideo") || "Vidéo disponible"}
-            >
-              <Play size={11} strokeWidth={2.6} fill="currentColor" aria-hidden="true" />
-              <span>{t("projectsSection.ui.demo") || "Démo"}</span>
-            </span>
-          )}
 
           {/* Overlay au hover */}
           <div className="project-card-overlay" aria-hidden="true">

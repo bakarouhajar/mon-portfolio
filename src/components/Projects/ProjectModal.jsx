@@ -1,32 +1,22 @@
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { X, Lock, ChevronLeft, ChevronRight, Play } from "lucide-react";
+import { X, Lock, ChevronLeft, ChevronRight } from "lucide-react";
 
 const FOCUSABLE_SELECTORS =
   'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
-// Helper : détecte le type de média à partir d'un item
-// Si l'item a un .type explicite, on l'utilise.
-// Sinon, on regarde l'extension du src.
-function getMediaType(item) {
-  if (item.type) return item.type;
-  if (typeof item === "string") {
-    return item.match(/\.(mp4|webm|mov)$/i) ? "video" : "image";
-  }
-  if (item.src?.match(/\.(mp4|webm|mov)$/i)) return "video";
-  return "image";
-}
-
-// Normalise les médias : accepte plusieurs formats pour la rétrocompatibilité
+// Normalise les médias en ne gardant que les images.
+// Accepte plusieurs formats pour la rétrocompatibilité :
 // - Tableau de strings ["url1", "url2"]
-// - Tableau d'objets [{ type, src, poster }]
+// - Tableau d'objets [{ type, src, poster }] -> les entrées "video" sont filtrées
 // - Champ legacy "screenshots" (array de strings)
 function normalizeMedia(project) {
   // Si nouveau format "media" (recommandé)
   if (project.media?.length > 0) {
-    return project.media.map((item) =>
-      typeof item === "string" ? { type: getMediaType(item), src: item } : item
-    );
+    return project.media
+      .map((item) => (typeof item === "string" ? { type: "image", src: item } : item))
+      .filter((item) => item.type !== "video")
+      .map((item) => ({ ...item, type: "image" }));
   }
   // Fallback : ancien format "screenshots"
   if (project.screenshots?.length > 0) {
@@ -40,7 +30,6 @@ function ProjectModal({ project, onClose }) {
   const modalRef = useRef(null);
   const closeBtnRef = useRef(null);
   const previouslyFocusedRef = useRef(null);
-  const videoRef = useRef(null);
 
   const [currentSlide, setCurrentSlide] = useState(0);
   const mediaItems = normalizeMedia(project);
@@ -102,20 +91,6 @@ function ProjectModal({ project, onClose }) {
       document.body.style.overflow = originalOverflow;
     };
   }, []);
-
-  // ============================================
-  // PAUSE VIDÉO QUAND ON CHANGE DE SLIDE
-  // ============================================
-  // Sans ça, une vidéo en cours continuerait de jouer en arrière-plan
-  // (audio fantôme, conso CPU/batterie inutile)
-  useEffect(() => {
-    return () => {
-      // Cleanup à chaque changement : pause de la vidéo précédente
-      if (videoRef.current) {
-        videoRef.current.pause();
-      }
-    };
-  }, [currentSlide]);
 
   // ============================================
   // NAVIGATION
@@ -193,50 +168,19 @@ function ProjectModal({ project, onClose }) {
         </header>
 
         {/* ============================================
-            GALERIE — Mix images / vidéos
+            GALERIE — Images uniquement
             ============================================ */}
         {mediaItems.length > 0 && (
           <div className="project-modal-gallery">
             <div className="project-modal-screenshot-wrapper">
-              {currentMedia.type === "video" ? (
-                /* ============================================
-                   VIDÉO
-                   ============================================
-                   - autoPlay + muted : nécessaires ensemble pour
-                     que les navigateurs autorisent la lecture auto
-                   - playsInline : empêche le passage plein écran
-                     forcé sur iOS
-                   - loop : la démo recommence
-                   - controls : barre de contrôle native
-                   - preload="metadata" : on charge juste les méta
-                     (pas tout le fichier) à l'ouverture
-                   - poster : image affichée avant le chargement */
-                <video
-                  ref={videoRef}
-                  key={`video-${currentSlide}`}
-                  className="project-modal-video"
-                  autoPlay
-                  muted
-                  loop
-                  playsInline
-                  controls
-                  preload="metadata"
-                  poster={currentMedia.poster}
-                >
-                  <source src={currentMedia.src} type="video/mp4" />
-                  {t("projectsSection.ui.videoNotSupported") ||
-                    "Votre navigateur ne supporte pas la lecture vidéo."}
-                </video>
-              ) : (
-                <img
-                  key={`image-${currentSlide}`}
-                  src={currentMedia.src}
-                  alt=""
-                  className="project-modal-screenshot"
-                  loading="lazy"
-                  decoding="async"
-                />
-              )}
+              <img
+                key={`image-${currentSlide}`}
+                src={currentMedia.src}
+                alt=""
+                className="project-modal-screenshot"
+                loading="lazy"
+                decoding="async"
+              />
 
               {/* Boutons navigation (visibles si > 1 média) */}
               {mediaItems.length > 1 && (
@@ -258,7 +202,7 @@ function ProjectModal({ project, onClose }) {
                     <ChevronRight size={20} strokeWidth={2.4} aria-hidden="true" />
                   </button>
 
-                  {/* Indicateurs (dots) avec icône play pour les vidéos */}
+                  {/* Indicateurs (dots) */}
                   <div className="project-modal-dots" role="tablist">
                     {mediaItems.map((item, idx) => (
                       <button
@@ -266,25 +210,12 @@ function ProjectModal({ project, onClose }) {
                         type="button"
                         role="tab"
                         aria-selected={idx === currentSlide}
-                        aria-label={
-                          item.type === "video"
-                            ? `Vidéo ${idx + 1}`
-                            : `Image ${idx + 1} sur ${mediaItems.length}`
-                        }
+                        aria-label={`Image ${idx + 1} sur ${mediaItems.length}`}
                         className={`project-modal-dot ${
                           idx === currentSlide ? "is-active" : ""
-                        } ${item.type === "video" ? "is-video" : ""}`}
+                        }`}
                         onClick={() => setCurrentSlide(idx)}
-                      >
-                        {item.type === "video" && (
-                          <Play
-                            size={8}
-                            strokeWidth={3}
-                            fill="currentColor"
-                            aria-hidden="true"
-                          />
-                        )}
-                      </button>
+                      />
                     ))}
                   </div>
                 </>

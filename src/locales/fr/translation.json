@@ -190,9 +190,8 @@
         "thumbnail": "/images/projects/Ibdaa.png",
         "media": [
           {
-            "type": "video",
-            "src": "https://a2syoydohfvhsjsu.public.blob.vercel-storage.com/Ibdaa.mp4",
-            "poster": "/images/projects/Ibdaa.png"
+            "type": "image",
+            "src": "/images/projects/Ibdaa.png"
           }
         ],
         "context": "Projet réalisé lors d’un stage chez Norsys Afrique, visant à concevoir et développer une marketplace pour les produits physiques et virtuels basée sur Magento 2, permettant la vente de produits physiques et numériques avec un système multi-vendeurs.",
@@ -232,9 +231,8 @@
         "thumbnail": "/images/projects/FitTracker.png",
         "media": [
           {
-            "type": "video",
-            "src": "https://a2syoydohfvhsjsu.public.blob.vercel-storage.com/FitTracker.mp4",
-            "poster": "/images/projects/FitTracker.png"
+            "type": "image",
+            "src": "/images/projects/FitTracker.png"
           }
         ],
         "context": "Projet académique de développement multiplateforme visant à concevoir une application mobile complète de suivi fitness, intégrant des fonctionnalités avancées comme la planification d’entraînements, la nutrition et la détection des émotions par l'IA.",
@@ -270,9 +268,8 @@
         "thumbnail": "/images/projects/CoBuild.png",
         "media": [
           {
-            "type": "video",
-            "src": "https://a2syoydohfvhsjsu.public.blob.vercel-storage.com/CoBuild.mp4",
-            "poster": "/images/projects/CoBuild.png"
+            "type": "image",
+            "src": "/images/projects/CoBuild.png"
           }
         ],
         "context": "Projet de création d’entreprise développé dans le cadre du Master MIAGE NumRes, visant à concevoir une plateforme numérique collaborative pour structurer et coordonner des projets de construction et rénovation, notamment dans des contextes solidaires.",
@@ -309,9 +306,8 @@
         "thumbnail": "/images/projects/SocHub.png",
         "media": [
           {
-            "type": "video",
-            "src": "https://a2syoydohfvhsjsu.public.blob.vercel-storage.com/SocHub.mp4",
-            "poster": "/images/projects/SocHub.png"
+            "type": "image",
+            "src": "/images/projects/SocHub.png"
           }
         ],
         "context": "Projet académique de développement mobile visant à concevoir une application permettant aux utilisateurs de consulter, filtrer et créer des activités en temps réel avec une gestion dynamique des données.",
@@ -347,9 +343,8 @@
         "thumbnail": "/images/projects/MatchMate.png",
         "media": [
           {
-            "type": "video",
-            "src": "https://a2syoydohfvhsjsu.public.blob.vercel-storage.com/MatchMate.mp4",
-            "poster": "/images/projects/MatchMate.png"
+            "type": "image",
+            "src": "/images/projects/MatchMate.png"
           }
         ],
         "context": "Projet académique visant à développer une plateforme permettant de localiser facilement des terrains de football disponibles et de gérer les réservations en ligne, répondant à un besoin réel de digitalisation du secteur. ",
@@ -388,9 +383,8 @@
         "thumbnail": "/images/projects/EmotionAi.png",
         "media": [
           {
-            "type": "video",
-            "src": "https://a2syoydohfvhsjsu.public.blob.vercel-storage.com/EmotionAi.mp4",
-            "poster": "/images/projects/EmotionAi.png"
+            "type": "image",
+            "src": "/images/projects/EmotionAi.png"
           }
         ],
         "context": "Projet académique visant à développer une application de reconnaissance faciale capable de détecter et interpréter les émotions humaines à partir d’images, en combinant Deep Learning et développement mobile. ",

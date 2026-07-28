@@ -159,7 +159,7 @@
       "mobile": "Mobile",
       "data": "Daten / KI",
       "academic": "Akademisch",
-      "ai" : "KI"
+      "ai": "KI"
     },
     "ui": {
       "viewDetails": "Details anzeigen",
@@ -190,9 +190,8 @@
         "thumbnail": "/images/projects/Ibdaa.png",
         "media": [
           {
-            "type": "video",
-            "src": "https://a2syoydohfvhsjsu.public.blob.vercel-storage.com/Ibdaa.mp4",
-            "poster": "/images/projects/Ibdaa.png"
+            "type": "image",
+            "src": "/images/projects/Ibdaa.png"
           }
         ],
         "context": "Während eines Praktikums bei Norsys Afrika durchgeführtes Projekt zur Konzeption und Entwicklung eines auf Magento 2 basierenden Marktplatzes für physische und virtuelle Produkte mit Multi-Vendor-System.",
@@ -232,9 +231,8 @@
         "thumbnail": "/images/projects/FitTracker.png",
         "media": [
           {
-            "type": "video",
-            "src": "https://a2syoydohfvhsjsu.public.blob.vercel-storage.com/FitTracker.mp4",
-            "poster": "/images/projects/FitTracker.png"
+            "type": "image",
+            "src": "/images/projects/FitTracker.png"
           }
         ],
         "context": "Akademisches plattformübergreifendes Entwicklungsprojekt zur Konzeption einer vollständigen mobilen Fitness-Tracking-Anwendung, die fortgeschrittene Funktionen wie Trainingsplanung, Ernährung und KI-basierte Emotionserkennung integriert.",
@@ -270,9 +268,8 @@
         "thumbnail": "/images/projects/CoBuild.png",
         "media": [
           {
-            "type": "video",
-            "src": "https://a2syoydohfvhsjsu.public.blob.vercel-storage.com/CoBuild.mp4",
-            "poster": "/images/projects/CoBuild.png"
+            "type": "image",
+            "src": "/images/projects/CoBuild.png"
           }
         ],
         "context": "Im Rahmen des MIAGE NumRes Master-Programms entwickeltes Unternehmensgründungsprojekt zur Konzeption einer kollaborativen digitalen Plattform zur Strukturierung und Koordination von Bau- und Renovierungsprojekten, insbesondere in solidarischen Kontexten.",
@@ -309,9 +306,8 @@
         "thumbnail": "/images/projects/SocHub.png",
         "media": [
           {
-            "type": "video",
-            "src": "https://a2syoydohfvhsjsu.public.blob.vercel-storage.com/SocHub.mp4",
-            "poster": "/images/projects/SocHub.png"
+            "type": "image",
+            "src": "/images/projects/SocHub.png"
           }
         ],
         "context": "Akademisches Projekt zur mobilen Entwicklung mit dem Ziel, eine Anwendung zu entwickeln, mit der Benutzer Aktivitäten in Echtzeit anzeigen, filtern und erstellen können, mit dynamischer Datenverwaltung.",
@@ -347,9 +343,8 @@
         "thumbnail": "/images/projects/MatchMate.png",
         "media": [
           {
-            "type": "video",
-            "src": "https://a2syoydohfvhsjsu.public.blob.vercel-storage.com/MatchMate.mp4",
-            "poster": "/images/projects/MatchMate.png"
+            "type": "image",
+            "src": "/images/projects/MatchMate.png"
           }
         ],
         "context": "Akademisches Projekt zur Entwicklung einer Plattform, die es ermöglicht, verfügbare Fußballplätze einfach zu lokalisieren und Online-Reservierungen zu verwalten, als Antwort auf einen realen Bedarf an Digitalisierung des Sektors.",
@@ -388,9 +383,8 @@
         "thumbnail": "/images/projects/EmotionAi.png",
         "media": [
           {
-            "type": "video",
-            "src": "https://a2syoydohfvhsjsu.public.blob.vercel-storage.com/EmotionAi.mp4",
-            "poster": "/images/projects/EmotionAi.png"
+            "type": "image",
+            "src": "/images/projects/EmotionAi.png"
           }
         ],
         "context": "Akademisches Projekt zur Entwicklung einer Gesichtserkennungsanwendung, die menschliche Emotionen aus Bildern erkennen und interpretieren kann, durch Kombination von Deep Learning und mobiler Entwicklung.",
@@ -426,12 +420,10 @@
     "title": "Fähigkeiten",
     "intro": "Ein Überblick über die Technologien, Tools und Methoden, die ich verwende.",
     "softSkillsTitle": "Soft Skills",
-
     "ui": {
       "showMore": "Mehr anzeigen",
       "showLess": "Weniger anzeigen"
     },
-
     "categories": {
       "languages": "Programmiersprachen",
       "webFrameworks": "Web & Frameworks",
@@ -441,64 +433,180 @@
       "ai": "KI / Machine Learning",
       "tools": "Tools & Methoden"
     },
-
     "hardSkills": {
       "languages": [
-        { "name": "Java", "icon": "java" },
-        { "name": "Python", "icon": "python" },
-        { "name": "JavaScript", "icon": "javascript" },
-        { "name": "PHP", "icon": "php" },
-        { "name": "C#", "icon": "csharp" },
-        { "name": "C", "icon": "c" }
+        {
+          "name": "Java",
+          "icon": "java"
+        },
+        {
+          "name": "Python",
+          "icon": "python"
+        },
+        {
+          "name": "JavaScript",
+          "icon": "javascript"
+        },
+        {
+          "name": "PHP",
+          "icon": "php"
+        },
+        {
+          "name": "C#",
+          "icon": "csharp"
+        },
+        {
+          "name": "C",
+          "icon": "c"
+        }
       ],
       "webFrameworks": [
-        { "name": "React", "icon": "react" },
-        { "name": "Spring Boot", "icon": "spring" },
-        { "name": "Django", "icon": "django" },
-        { "name": "Symfony", "icon": "symfony" },
-        { "name": "Angular", "icon": "angular" },
-        { "name": "Magento", "icon": "magento" }
+        {
+          "name": "React",
+          "icon": "react"
+        },
+        {
+          "name": "Spring Boot",
+          "icon": "spring"
+        },
+        {
+          "name": "Django",
+          "icon": "django"
+        },
+        {
+          "name": "Symfony",
+          "icon": "symfony"
+        },
+        {
+          "name": "Angular",
+          "icon": "angular"
+        },
+        {
+          "name": "Magento",
+          "icon": "magento"
+        }
       ],
       "mobile": [
-        { "name": "Flutter", "icon": "flutter" },
-        { "name": "Kotlin", "icon": "kotlin" },
-        { "name": "Gradle", "icon": "gradle" }
+        {
+          "name": "Flutter",
+          "icon": "flutter"
+        },
+        {
+          "name": "Kotlin",
+          "icon": "kotlin"
+        },
+        {
+          "name": "Gradle",
+          "icon": "gradle"
+        }
       ],
       "databases": [
-        { "name": "MySQL", "icon": "mysql" },
-        { "name": "MongoDB", "icon": "mongodb" },
-        { "name": "Firebase", "icon": "firebase" },
-        { "name": "Oracle", "icon": "oracle" }
+        {
+          "name": "MySQL",
+          "icon": "mysql"
+        },
+        {
+          "name": "MongoDB",
+          "icon": "mongodb"
+        },
+        {
+          "name": "Firebase",
+          "icon": "firebase"
+        },
+        {
+          "name": "Oracle",
+          "icon": "oracle"
+        }
       ],
       "devops": [
-        { "name": "Docker", "icon": "docker" },
-        { "name": "Git", "icon": "git" },
-        { "name": "GitHub", "icon": "github" },
-        { "name": "Jenkins", "icon": "jenkins" },
-        { "name": "Kubernetes", "icon": "kubernetes" },
-        { "name": "Selenium", "icon": "selenium" },
-        { "name": "GitLab", "icon": "gitlab" }
+        {
+          "name": "Docker",
+          "icon": "docker"
+        },
+        {
+          "name": "Git",
+          "icon": "git"
+        },
+        {
+          "name": "GitHub",
+          "icon": "github"
+        },
+        {
+          "name": "Jenkins",
+          "icon": "jenkins"
+        },
+        {
+          "name": "Kubernetes",
+          "icon": "kubernetes"
+        },
+        {
+          "name": "Selenium",
+          "icon": "selenium"
+        },
+        {
+          "name": "GitLab",
+          "icon": "gitlab"
+        }
       ],
       "ai": [
-        { "name": "TensorFlow", "icon": "tensorflow" },
-        { "name": "PyTorch", "icon": "pytorch" },
-        { "name": "scikit-learn", "icon": "scikit" },
-        { "name": "HuggingFace", "icon": "huggingface" },
-        { "name": "NLP" },
-        { "name": "spaCy" }
+        {
+          "name": "TensorFlow",
+          "icon": "tensorflow"
+        },
+        {
+          "name": "PyTorch",
+          "icon": "pytorch"
+        },
+        {
+          "name": "scikit-learn",
+          "icon": "scikit"
+        },
+        {
+          "name": "HuggingFace",
+          "icon": "huggingface"
+        },
+        {
+          "name": "NLP"
+        },
+        {
+          "name": "spaCy"
+        }
       ],
       "tools": [
-        { "name": "Agile", "icon": "agile" },
-        { "name": "Scrum", "icon": "scrum" },
-        { "name": "Kanban", "icon": "kanban" },
-        { "name": "Jira", "icon": "jira" },
-        { "name": "Trello", "icon": "trello" },
-        { "name": "ClickUp", "icon": "clickup" },
-        { "name": "UML", "icon": "uml" },
-        { "name": "Merise", "icon": "merise" }
+        {
+          "name": "Agile",
+          "icon": "agile"
+        },
+        {
+          "name": "Scrum",
+          "icon": "scrum"
+        },
+        {
+          "name": "Kanban",
+          "icon": "kanban"
+        },
+        {
+          "name": "Jira",
+          "icon": "jira"
+        },
+        {
+          "name": "Trello",
+          "icon": "trello"
+        },
+        {
+          "name": "ClickUp",
+          "icon": "clickup"
+        },
+        {
+          "name": "UML",
+          "icon": "uml"
+        },
+        {
+          "name": "Merise",
+          "icon": "merise"
+        }
       ]
     },
-
     "softSkills": [
       {
         "key": "teamwork",
@@ -521,7 +629,6 @@
         "description": "Liebe zum Detail, Codequalität und Einhaltung bewährter Praktiken."
       }
     ],
-
     "other": {
       "label": "Erstellung visueller Inhalte",
       "description": "Ergänzende Fähigkeiten in Video- und Fotobearbeitung."
@@ -531,17 +638,14 @@
     "kicker": "Meine Zertifikate",
     "title": "Zertifizierungen",
     "intro": "Zertifizierte Schulungen und überprüfbare Erfolge.",
-
     "groups": {
       "honoris": "Zertifizierte Soft Skills",
       "coursera": "Technische Schulungen"
     },
-
     "providers": {
       "coursera": "Coursera",
       "honoris": "Honoris"
     },
-
     "ui": {
       "verify": "Überprüfen",
       "verifyAria": "Öffnet das Zertifikat in einem neuen Tab",
@@ -552,7 +656,6 @@
       "courseCount_one": "{{count}} Kurs",
       "courseCount_other": "{{count}} Kurse"
     },
-
     "items": [
       {
         "id": "honoris-personal",
@@ -581,7 +684,12 @@
         "provider": "coursera",
         "year": "2023",
         "courseCount": 5,
-        "topics": ["Android", "Java", "Kotlin", "Mobile UI/UX"],
+        "topics": [
+          "Android",
+          "Java",
+          "Kotlin",
+          "Mobile UI/UX"
+        ],
         "url": "https://www.coursera.org/account/accomplishments/specialization/certificate/48EARD6H7KTV"
       },
       {
@@ -590,7 +698,12 @@
         "provider": "coursera",
         "year": "2023",
         "courseCount": 3,
-        "topics": ["DevOps", "Cloud", "Agile", "CI/CD"],
+        "topics": [
+          "DevOps",
+          "Cloud",
+          "Agile",
+          "CI/CD"
+        ],
         "url": "https://www.coursera.org/account/accomplishments/specialization/certificate/TV4XQMXYNKBY"
       },
       {
@@ -599,7 +712,12 @@
         "provider": "coursera",
         "year": "2023",
         "courseCount": 3,
-        "topics": ["React", "Node.js", "MongoDB", "Bootstrap"],
+        "topics": [
+          "React",
+          "Node.js",
+          "MongoDB",
+          "Bootstrap"
+        ],
         "url": "https://www.coursera.org/account/accomplishments/specialization/certificate/GNBQLQ4N8WMX"
       },
       {
@@ -607,7 +725,11 @@
         "title": "Python Functions, Files, and Dictionaries",
         "provider": "coursera",
         "year": "2022",
-        "topics": ["Python", "Algorithmen", "Datenstrukturen"],
+        "topics": [
+          "Python",
+          "Algorithmen",
+          "Datenstrukturen"
+        ],
         "url": "https://www.coursera.org/account/accomplishments/certificate/ATCNVSVNLN3X"
       },
       {
@@ -615,7 +737,12 @@
         "title": "Data Collection and Processing with Python",
         "provider": "coursera",
         "year": "2022",
-        "topics": ["Python", "APIs", "JSON", "Web Scraping"],
+        "topics": [
+          "Python",
+          "APIs",
+          "JSON",
+          "Web Scraping"
+        ],
         "url": "https://www.coursera.org/account/accomplishments/certificate/LBNSUS3942J4"
       },
       {
@@ -623,7 +750,12 @@
         "title": "Building Scalable Java Microservices - Spring Boot & Spring Cloud",
         "provider": "coursera",
         "year": "2024",
-        "topics": ["Java", "Spring Boot", "Spring Cloud", "Microservices"],
+        "topics": [
+          "Java",
+          "Spring Boot",
+          "Spring Cloud",
+          "Microservices"
+        ],
         "url": "https://www.coursera.org/account/accomplishments/certificate/J936WBP7DYZV"
       }
     ]
@@ -633,33 +765,26 @@
     "title": "Arbeiten wir zusammen",
     "intro": "Eine Frage, eine Gelegenheit oder einfach Lust auf Austausch? Zögern Sie nicht, mich zu kontaktieren.",
     "formSubtitle": "Füllen Sie das Formular aus, ich melde mich zeitnah bei Ihnen.",
-
     "availability": "Offen für Möglichkeiten",
-
     "email": "bakarouhajar1@gmail.com",
     "emailLabel": "E-Mail",
     "socialsLabel": "Netzwerke",
-
     "directContactTitle": "Direkter Kontakt",
     "directContactDescription": "Sie können mich direkt per E-Mail oder über meine beruflichen Netzwerke erreichen.",
-
     "formTitle": "Nachricht senden",
     "defaultSubject": "Nachricht aus dem Portfolio",
-
     "fields": {
       "name": "Name",
       "email": "E-Mail",
       "subject": "Betreff",
       "message": "Nachricht"
     },
-
     "placeholders": {
       "name": "Ihr Name",
       "email": "ihre.email@beispiel.com",
       "subject": "Betreff Ihrer Nachricht (optional)",
       "message": "Beschreiben Sie Ihre Anfrage, ich antworte schnell..."
     },
-
     "ui": {
       "send": "Nachricht senden",
       "sending": "Wird gesendet...",
@@ -668,7 +793,6 @@
       "copyEmail": "E-Mail-Adresse kopieren",
       "optional": "(optional)"
     },
-
     "errors": {
       "nameRequired": "Name ist erforderlich",
       "nameTooShort": "Name muss mindestens 2 Zeichen lang sein",
@@ -679,7 +803,6 @@
       "messageTooShort": "Nachricht muss mindestens 10 Zeichen lang sein",
       "messageTooLong": "Nachricht ist zu lang"
     },
-
     "feedback": {
       "successTitle": "Nachricht gesendet!",
       "successText": "Vielen Dank für Ihre Nachricht. Ich antworte so schnell wie möglich.",

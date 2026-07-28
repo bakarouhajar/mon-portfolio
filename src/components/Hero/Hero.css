@@ -48,12 +48,22 @@ body.dark {
 
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  /* IMPORTANT : flex-start et non "center". Avec un contenu plus court
+     (marges resserrées), un centrage vertical sur 100svh répartit le vide
+     au-dessus ET en dessous du contenu, ce qui pousse tout vers le bas
+     et crée un gap variable sous la navbar (plus le contenu est court,
+     plus le gap est grand). En ancrant en haut, le gap est fixe et
+     prévisible, quelle que soit la hauteur de l'écran. */
+  justify-content: flex-start;
   align-items: center;
 
   padding-inline: clamp(2rem, 6vw, 5rem);
-  padding-top: clamp(2rem, 5vw, 3rem);
-  padding-bottom: clamp(1.5rem, 3vw, 2.5rem);
+
+  /* La navbar est en position: fixed (hors du flux), donc cet espace
+     doit dégager sa hauteur réelle (top offset + padding + contenu
+     ≈ 4.5–5.5rem selon le breakpoint) + une petite marge de respiration. */
+  padding-top: clamp(4rem, 6vw, 4.75rem);
+  padding-bottom: clamp(1rem, 2vw, 1.5rem);
 }
 
 /* ============================================
@@ -67,7 +77,7 @@ body.dark {
   display: grid;
   grid-template-columns: minmax(0, 1.1fr) minmax(14rem, 0.9fr);
   align-items: center;
-  gap: clamp(2rem, 5vw, 4rem);
+  gap: clamp(1.5rem, 4vw, 3rem);
 }
 
 .hero-left {
@@ -122,7 +132,7 @@ body.dark {
   align-items: center;
   gap: 0.55rem;
 
-  margin: 0 0 clamp(1rem, 2.5vw, 1.4rem);
+  margin: 0 0 clamp(0.6rem, 1.6vw, 0.9rem);
   padding: 0.4rem 0.85rem;
 
   background: var(--hero-badge-bg);
@@ -174,7 +184,7 @@ body.dark {
    ============================================ */
 
 .hero-kicker {
-  margin: 0 0 clamp(0.8rem, 2vw, 1rem);
+  margin: 0 0 clamp(0.5rem, 1.2vw, 0.7rem);
 
   font-size: clamp(0.9rem, 1vw, 1rem);
   font-weight: 600;
@@ -186,9 +196,9 @@ body.dark {
 }
 
 .hero-name {
-  margin: 0 0 clamp(1rem, 2vw, 1.2rem);
+  margin: 0 0 clamp(0.6rem, 1.4vw, 0.85rem);
 
-  font-size: clamp(2.8rem, 7vw, 5rem);
+  font-size: clamp(2.6rem, 6.2vw, 4.4rem);
   font-weight: 400; /* Augmenté de 300 à 400 pour plus de présence */
 
   letter-spacing: clamp(-0.12rem, -0.3vw, -0.05rem);
@@ -211,9 +221,9 @@ body.dark .hero-name span {
 }
 
 .hero-role {
-  margin: 0 0 clamp(0.4rem, 1vw, 0.55rem);
+  margin: 0 0 clamp(0.35rem, 0.9vw, 0.5rem);
 
-  font-size: clamp(1.35rem, 3vw, 2.2rem);
+  font-size: clamp(1.25rem, 2.6vw, 1.95rem);
   font-weight: 300;
   line-height: 1.08;
 
@@ -224,7 +234,7 @@ body.dark .hero-name span {
 .hero-subrole {
   margin: 0;
 
-  font-size: clamp(1rem, 2vw, 1.4rem);
+  font-size: clamp(0.95rem, 1.7vw, 1.25rem);
   font-weight: 300;
   line-height: 1.35;
 
@@ -243,7 +253,7 @@ body.dark .hero-name span {
   align-items: center;
   gap: 0.45rem;
 
-  margin: clamp(0.9rem, 2vw, 1.2rem) 0 0;
+  margin: clamp(0.5rem, 1.2vw, 0.7rem) 0 0;
 
   font-size: clamp(0.88rem, 1vw, 0.95rem);
   font-weight: 500;
@@ -262,10 +272,10 @@ body.dark .hero-name span {
 .hero-summary {
   max-width: 41rem;
 
-  margin: clamp(1.3rem, 3vw, 1.7rem) 0 clamp(1.4rem, 3vw, 1.8rem);
+  margin: clamp(0.8rem, 2vw, 1.1rem) 0 clamp(0.9rem, 2vw, 1.2rem);
 
-  font-size: clamp(0.95rem, 1.2vw, 1.05rem);
-  line-height: 1.8;
+  font-size: clamp(0.92rem, 1.1vw, 1rem);
+  line-height: 1.65;
 
   font-style: italic;
   color: var(--text-muted);
@@ -279,7 +289,7 @@ body.dark .hero-name span {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: clamp(0.9rem, 2vw, 1.2rem);
+  gap: clamp(0.7rem, 1.6vw, 1rem);
 }
 
 /* Bouton principal "Me contacter" */
@@ -288,8 +298,8 @@ body.dark .hero-name span {
   align-items: center;
   gap: 0.55rem;
 
-  padding: clamp(0.85rem, 1.5vw, 0.95rem)
-           clamp(1.4rem, 2.5vw, 1.7rem);
+  padding: clamp(0.75rem, 1.3vw, 0.9rem)
+           clamp(1.3rem, 2.2vw, 1.6rem);
 
   border-radius: 0.9rem;
   border: 1px solid transparent;
@@ -383,7 +393,7 @@ body.dark .hero-name span {
 .hero-image-container {
   position: relative;
 
-  width: min(78%, 24rem);
+  width: min(72%, 21rem);
   aspect-ratio: 1 / 1;
 
   display: flex;
@@ -446,13 +456,15 @@ body.dark .hero-image-container:hover .hero-image {
 @media (max-width: 992px) {
   .hero-section {
     min-height: auto;
-    padding-top: clamp(3rem, 6vw, 4rem);
-    padding-bottom: clamp(2rem, 4vw, 3rem);
+    /* Sur tablette la navbar passe en mode burger (plus courte),
+       on peut réduire un peu le dégagement */
+    padding-top: clamp(4.5rem, 10vw, 5.5rem);
+    padding-bottom: clamp(1.5rem, 3vw, 2rem);
   }
 
   .hero-main {
     grid-template-columns: 1fr;
-    gap: clamp(1.5rem, 4vw, 2rem);
+    gap: clamp(1.25rem, 3.5vw, 1.75rem);
   }
 
   .hero-left {
@@ -488,7 +500,7 @@ body.dark .hero-image-container:hover .hero-image {
   }
 
   .hero-image-container {
-    width: min(56%, 19rem);
+    width: min(52%, 17rem);
   }
 }
 
@@ -497,24 +509,28 @@ body.dark .hero-image-container:hover .hero-image {
    ============================================ */
 
 @media (max-width: 640px) {
+  .hero-section {
+    padding-top: clamp(4rem, 16vw, 4.75rem);
+  }
+
   .hero-name {
-    font-size: clamp(2.01rem, 15vw, 3.4rem);
+    font-size: clamp(1.9rem, 13vw, 3.1rem);
   }
 
   .hero-role {
-    font-size: clamp(1.25rem, 6vw, 1.55rem);
+    font-size: clamp(1.2rem, 5.5vw, 1.45rem);
     padding-bottom: 0.23rem;
   }
 
   .hero-summary {
-    line-height: 1.75;
+    line-height: 1.6;
   }
 
   /* Sur mobile, le CTA prend toute la largeur, les réseaux en dessous */
   .hero-cta {
     flex-direction: column;
     align-items: center;
-    gap: 1rem;
+    gap: 0.85rem;
   }
 
   .primary-btn {
@@ -528,7 +544,7 @@ body.dark .hero-image-container:hover .hero-image {
   }
 
   .hero-image-container {
-    width: min(68%, 15.5rem);
+    width: min(60%, 13.5rem);
   }
   .primary-btn-arrow {
     display: none;
